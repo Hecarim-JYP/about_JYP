@@ -33,6 +33,6 @@ title: "Changelog"
 - 인쇄/PDF 스타일 추가, 기존 프로젝트 및 ADR 보존
 
 ## 2026-12 · Evidence-based ADR expansion
-- Wiki 설계·Pitfall·변경 이력에 근거해 기존 ADR 10개 심화 및 6개 신규 작성
+- 기존 ADR 10개 심화 및 6개 신규 작성
 - LTMS와 CLPM의 동시성 정책 비교, 대안 기각 및 보류 설계의 상태 구분
-- 실제 검증의 범위와 한계 명시, 공개용 비식별화, 프로젝트와 ADR 상호 연결
+- 검증 범위와 한계 명시, 프로젝트와 ADR 상호 연결

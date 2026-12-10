@@ -30,7 +30,7 @@ flowchart LR
   B --> F[Report rendering]
 ```
 
-공개용 개념도이며 실제 네트워크 토폴로지와 보안 설정은 생략했다. Domain API는 Controller–Service–Repository로 책임을 나누고 외부 시스템 연계는 별도 Gateway로 분리했다.
+아래 설명은 주요 구성 요소의 책임과 데이터 흐름에 초점을 맞춘다. Domain API는 Controller–Service–Repository로 책임을 나누고 외부 시스템 연계는 별도 Gateway로 분리했다.
 
 ## 04. Technical decisions
 
@@ -72,8 +72,6 @@ flowchart LR
 - 5개 시험 업무 영역을 통합하고 의뢰부터 결과 통보까지 업무 흐름을 전산화했다.
 - 주요 시험성적서 결재 소요시간 중앙값은 1시간 미만을 기록했다. 기존 수기 결재의 비교 기준은 확인되지 않아 단축률을 산출하지 않았다.
 - 분산된 시험 이력의 통합 관리와 현업 의견 기반 지속 개선 체계를 구축했다.
-
-세부 운영 데이터, 내부 화면, 코드 및 상세 스키마는 공개하지 않는다.
 
 ## 07. Retrospective
 
