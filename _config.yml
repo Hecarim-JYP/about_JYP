@@ -1,0 +1,17 @@
+title: Jin Young Park
+description: Software Engineer
+url: "https://hecarim-jyp.github.io"
+baseurl: "/about_JYP"
+markdown: kramdown
+plugins:
+  - jekyll-relative-links
+  - jekyll-readme-index
+relative_links:
+  enabled: true
+  collections: true
+readme_index:
+  enabled: true
+  remove_originals: false
+exclude:
+  - "Youtube API"
+  - "사용자 대상 설문조사"
