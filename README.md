@@ -18,9 +18,15 @@ Full-Stack Development · Software Architecture · Digital Transformation
 
 ## Highlights
 
-- **3년 이상** — 소프트웨어 개발 실무 경험
-- **2개** — 엔터프라이즈 시스템 자체 구축
-- **5개 영역** — 시험 업무 통합
+- **3년+**  
+  *Professional Experience*  
+  뷰티·국방의료·제조 분야의 소프트웨어 개발 및 시스템 운영 경험
+- **End-to-End**  
+  *Software Engineering*  
+  요구사항 분석부터 아키텍처 설계, 개발, 배포 및 운영까지 전 과정 수행
+- **AI-Assisted**  
+  *Engineering Workflow*  
+  AI Agent를 활용한 개발 생산성 향상, 품질 검증 및 선제적 사용자 가치 발굴
 
 ## Introduce
 
