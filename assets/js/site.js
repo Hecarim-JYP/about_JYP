@@ -9,7 +9,7 @@
   const activeTheme = () => root.dataset.theme || (systemDark() ? "dark" : "light");
   function updateLabel() {
     if (!toggle) return;
-    toggle.textContent = activeTheme() === "dark" ? "Light" : "Dark";
+    toggle.textContent = activeTheme() === "dark" ? "☀ Light" : "◐ Dark";
     toggle.setAttribute("aria-label", activeTheme() === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
   }
   if (toggle) {

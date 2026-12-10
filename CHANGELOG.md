@@ -15,3 +15,8 @@ title: "Changelog"
 - 프로젝트 탐색, 원본 Markdown 바로가기 및 반응형 웹 레이아웃 개선
 - LTMS·CLPM Case Study 심화, 명시적 Pages 경로 및 테마 전환 추가
 - Pages 활성화와 링크 검증 절차 정비
+
+## 2026-12 · Portfolio design v2
+- 네이비·아이보리 기반 랜딩 페이지, 시스템 설계 모티프, 대표 프로젝트 카드 및 반응형 디자인
+- 웹 상세 문서는 별도 읽기 레이아웃 유지, 동일 Markdown 원본 사용
+- CSS/JS 캐시 갱신 식별자 및 사이트 아이콘 추가
