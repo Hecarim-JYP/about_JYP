@@ -34,3 +34,6 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 
 ## Engineering Notes
 `engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다. 미구현 설계는 완료로 표현하지 않는다.
+
+## Typography
+일반 텍스트는 Pretendard Variable(v1.3.9, jsDelivr dynamic subset), 실제 코드에는 JetBrains Mono(Google Fonts)를 사용한다. `assets/css/site.css`의 `--font-sans`, `--font-mono` 및 공통 타입 토큰을 정본으로 삼고 Engineering Notes에서도 재사용한다. 기술 칩은 인라인 코드로 작성하지만 UI 텍스트 폰트를 적용한다. 외부 CDN이 차단될 경우 시스템 폰트로 표시한다. PDF 출력은 폰트 로딩 완료 또는 최대 1.5초 대기 후 브라우저 인쇄를 호출한다. 폰트 파일은 저장소에 별도로 포함하지 않는다.

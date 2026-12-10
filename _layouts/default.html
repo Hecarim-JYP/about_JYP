@@ -15,9 +15,15 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210i">
-  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210g" defer></script>
-  <link rel="stylesheet" href="{{ '/assets/css/engineering.css' | relative_url }}?v=20261210a">
+  <!-- Variable font subsets load only the glyph ranges used by the page. Fallbacks remain available. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210j">
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210h" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/engineering.css' | relative_url }}?v=20261210b">
   {% if is_engineering %}<script src="{{ '/assets/js/engineering.js' | relative_url }}?v=20261210a" defer></script>{% endif %}
 </head>
 <body{% if page.home %} class="home"{% elsif is_engineering %} class="engineering{% if page.engineering_index %} engineering-index{% else %} engineering-article{% endif %}"{% endif %}>
