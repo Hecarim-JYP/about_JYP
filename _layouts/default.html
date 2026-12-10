@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% assign summary = page.description | default: site.description %}
+  {% assign is_engineering = false %}
+  {% if page.path contains 'engineering/' %}{% assign is_engineering = true %}{% endif %}
   <meta name="description" content="{{ summary | escape }}">
   <meta property="og:title" content="{{ page.title | escape }}">
   <meta property="og:description" content="{{ summary | escape }}">
@@ -15,8 +17,10 @@
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210i">
   <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210g" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/engineering.css' | relative_url }}?v=20261210a">
+  {% if is_engineering %}<script src="{{ '/assets/js/engineering.js' | relative_url }}?v=20261210a" defer></script>{% endif %}
 </head>
-<body{% if page.home %} class="home"{% endif %}>
+<body{% if page.home %} class="home"{% elsif is_engineering %} class="engineering{% if page.engineering_index %} engineering-index{% else %} engineering-article{% endif %}"{% endif %}>
   <a class="skip" href="#content">본문으로 이동</a>
   {% assign source = page.source_path | default: page.path %}
   <div class="shell">
@@ -29,7 +33,23 @@
           <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="색상 테마 변경">Dark</button>
           {% if page.home %}<button type="button" id="print-resume" class="print-button" hidden>Print / PDF</button>{% endif %}
           <a class="repo-link" href="https://github.com/Hecarim-JYP/about_JYP">GitHub ↗</a>
+          <a class="widget-notes" href="{{ '/engineering/' | relative_url }}"{% if page.engineering_index %} aria-current="page"{% endif %}>Engineering Notes</a>
         </div>
+        {% if is_engineering %}
+          {% if page.engineering_index %}
+          <nav class="notes-side-nav" aria-label="기술 자료 탐색">
+            <span class="toc-label">Archive</span>
+            <a href="#note-archive">모든 기술 기록</a>
+            <a href="#reading-guide">읽는 순서</a>
+            <a href="{{ '/' | relative_url }}">이력서로 돌아가기</a>
+          </nav>
+          {% else %}
+          <nav id="article-toc" class="notes-side-nav" aria-label="문서 목차">
+            <span class="toc-label">On this page</span>
+            <a href="{{ '/engineering/' | relative_url }}">← 전체 기술 기록</a>
+          </nav>
+          {% endif %}
+        {% else %}
         <nav class="section-nav" aria-label="이력서 목차">
           {% assign resume_url = '/' | relative_url %}
           <span class="toc-label">Contents</span>
@@ -41,6 +61,7 @@
           <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#activities">Activities</a>
           <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#education-certification">Education &amp; certification</a>
         </nav>
+        {% endif %}
         <a class="toc-top" href="#content">↑ 맨 위로</a>
       </details>
     </aside>
@@ -68,6 +89,10 @@
           </section>
         {% endfor %}
       </main>
+    {% elsif page.engineering_index %}
+      {% include engineering-index.html %}
+    {% elsif is_engineering %}
+      {% include engineering-article.html %}
     {% else %}
       <div class="document-shell">
         <div class="page-tools"><a href="{{ '/' | relative_url }}">← 이력서</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div>

@@ -117,7 +117,10 @@ _Last updated · 2026.12.10_
 - Excel 기반 고객 데이터 이관 및 상용 CRM 기능 개선
 - YouTube API 기반 미용 콘텐츠 서비스와 사용자 만족도 설문 기능 개발
 
-**기술 자료** — 상세 프로젝트 사례, 시스템 아키텍처 및 기술적 의사결정은 [GitHub 포트폴리오](https://github.com/Hecarim-JYP/about_JYP/tree/main/projects)와 [Engineering Notes](https://github.com/Hecarim-JYP/about_JYP/tree/main/engineering)에 정리하고 있습니다.
+**기술 자료** — 프로젝트의 상세 설계와 구현 경험, 기술적 의사결정에 대한 고찰을 기록하고 있습니다.
+
+- [**GitHub Portfolio**](https://github.com/Hecarim-JYP/about_JYP/tree/main/projects) — 프로젝트 상세 사례 및 Architecture
+- [**Engineering Notes**](https://hecarim-jyp.github.io/about_JYP/engineering/) — 설계 판단과 문제 해결 경험
 
 ## Skills
 

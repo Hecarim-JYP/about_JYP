@@ -1,11 +1,13 @@
 ---
 layout: default
-title: "Engineering decisions"
+title: "Engineering Notes"
+engineering_index: true
+description: "소프트웨어를 설계하고 개발하며 마주한 문제와 기술적 의사결정, 검증과 회고."
 permalink: /engineering/
 source_path: engineering/README.md
 ---
 
-# Engineering decisions
+# Engineering Notes
 
 LTMS와 CLPM을 개발하며 마주한 기술적 문제와 설계 의사결정을 정리했다. 결정의 배경, 검토한 대안, 선택의 이유, 검증 결과와 남은 한계를 중심으로 설명한다.
 

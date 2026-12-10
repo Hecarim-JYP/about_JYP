@@ -59,3 +59,8 @@ title: "Changelog"
 ## 2026-12 · Career highlights
 - 경력, End-to-End Engineering, AI-Assisted Engineering 중심으로 상단 핵심 역량 재구성
 - 카드별 세부 설명 및 모바일 가독성 개선
+
+## 2026-12 · Engineering Notes archive
+- 이력서에서 독립적인 기술 기록 아카이브로 연결, GitHub 프로젝트 원본 유지
+- ADR 16개를 주제별로 분류하고 검색·필터·읽는 순서·관련 글·본문 목차 추가
+- 기존 ADR 본문과 문서 링크 유지, 설계 보류 상태 명시
