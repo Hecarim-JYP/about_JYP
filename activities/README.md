@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Activities"
+permalink: /activities/
+source_path: activities/README.md
 ---
 
 # Education & activities

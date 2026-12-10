@@ -1,18 +1,26 @@
----
-layout: default
-title: "Maintenance"
----
-
 # Maintenance
 
-## GitHub Pages
-Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save. 사이트 주소는 https://hecarim-jyp.github.io/about_JYP/ 이다. 실제 활성화 및 배포 성공 후 LinkedIn에 연결한다.
+## GitHub Pages 최초 활성화
+
+1. [Settings → Pages](https://github.com/Hecarim-JYP/about_JYP/settings/pages)
+2. Build and deployment → Source: Deploy from a branch
+3. Branch: main / (root) → Save
+4. Actions의 Pages build and deployment 성공 확인
+5. https://hecarim-jyp.github.io/about_JYP/ 접속
+
+Pages 설정은 저장소 관리자 권한으로 최초 한 번 실행해야 한다. 이후 main 브랜치의 Markdown 변경이 GitHub Pages의 기본 빌드·배포 흐름에 반영된다. 실제 배포 성공 이전에는 공개 URL이 존재한다고 가정하지 않는다.
 
 ## Content workflow
-README 및 projects, career, engineering, activities의 Markdown이 공통 원본이다. 새 문서에는 layout: default와 title Front Matter를 추가하고 상대 경로로 연결한다. GitHub에서는 Markdown을, Pages에서는 Jekyll이 렌더링한 웹 문서를 읽는다.
 
-## Publication review
-내부 코드, 상세 보안 정책, 업무 데이터, 고객 정보, 스크린샷은 공개 승인 없이 추가하지 않는다. 운영 수치는 공개 가능 여부와 측정 기준을 확인한다. 기존 이미지와 과거 자료는 원본 보존을 위해 유지하였으나 공개 범위는 별도로 검토한다.
+README, projects, career, engineering, activities의 Markdown이 공통 원본이다. 새로운 Markdown 문서는 layout과 title Front Matter를 포함하고 상대 경로로 연결한다. README형 페이지는 명시적 permalink와 source_path를 부여한다. 웹 레이아웃은 _layouts/default.html, CSS와 JS는 assets에서 관리한다.
 
-## Verification
-Pages 배포 후 홈, 프로젝트 링크, ADR 링크, 모바일 화면, Mermaid 렌더링을 확인한다. CDN이 차단된 환경에서는 Mermaid 원문을 GitHub에서 확인할 수 있다.
+### Publication review
+
+내부 코드, 상세 보안 정책, 업무 데이터, 고객 정보, 내부 스크린샷은 승인 없이 추가하지 않는다. 업무 성과의 공개 가능 여부와 측정 기준을 확인한다. 기존 이미지와 과거 자료는 GitHub 원본 보존을 위해 유지하였으나 Pages 빌드에서 제외한다. 공개 저장소에 이미 존재하는 자료는 여전히 공개될 수 있으므로 필요 시 별도 검토한다.
+
+### Verification
+
+- `python3 scripts/check_links.py` 로 Markdown 상대 링크와 permalink 중복을 확인한다.
+- 최초 Pages 빌드 이후 홈, 프로젝트, ADR, 모바일 화면 및 테마 전환을 실제 브라우저에서 검증한다.
+- Mermaid CDN이 차단되면 다이어그램 원문을 그대로 읽을 수 있다.
+- LinkedIn 추천 콘텐츠에는 배포가 확인된 웹 URL과 GitHub 저장소 URL을 각각 등록한다.

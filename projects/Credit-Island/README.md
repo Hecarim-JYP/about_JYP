@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Credit Island"
+permalink: /projects/Credit-Island/
+source_path: projects/Credit-Island/README.md
 ---
 
 # Credit Island — 학점 아일랜드

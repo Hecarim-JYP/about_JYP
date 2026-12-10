@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "CRM"
+permalink: /projects/CRM/
+source_path: projects/CRM/README.md
 ---
 
 # 미용산업 특화 CRM

@@ -1,7 +1,8 @@
 title: Jin Young Park
-description: Software Engineer
+description: "Software Engineer · Full-Stack Development · Software Architecture · Digital Transformation"
 url: "https://hecarim-jyp.github.io"
 baseurl: "/about_JYP"
+lang: ko
 markdown: kramdown
 plugins:
   - jekyll-relative-links
@@ -9,9 +10,14 @@ plugins:
 relative_links:
   enabled: true
   collections: true
+# Explicit README permalinks keep both GitHub Markdown and Pages URLs stable.
 readme_index:
-  enabled: true
-  remove_originals: false
+  enabled: false
 exclude:
   - "Youtube API"
   - "사용자 대상 설문조사"
+  - scripts
+  - Gemfile
+  - Gemfile.lock
+  - MAINTENANCE.md
+  - CHANGELOG.md

@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "DEMIS"
+permalink: /projects/DEMIS/
+source_path: projects/DEMIS/README.md
 ---
 
 # DEMIS — 국방의료정보체계 성능개선
