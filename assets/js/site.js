@@ -24,7 +24,7 @@
   }
 
   // Keep the original Mermaid text available even if rendering fails.
-  const diagrams = Array.from(document.querySelectorAll("pre code.language-mermaid"), (code, index) => {
+  const diagrams = Array.from(document.querySelectorAll("pre code.language-mermaid, .language-mermaid pre code"), (code, index) => {
     const pre = code.closest("pre");
     const source = code.textContent;
     const box = document.createElement("div");
