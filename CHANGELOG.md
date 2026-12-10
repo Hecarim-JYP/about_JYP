@@ -51,3 +51,7 @@ title: "Changelog"
 - 본문 중앙 정렬 및 좌우 대칭 여백 구성
 - 상단 Header 제거, 홈·테마·Print/PDF·GitHub를 우측 목차 위젯으로 통합
 - 좁은 화면에서는 접이식 메뉴로 전환, 인쇄 시 위젯 제외
+
+## 2026-12 · Experience skill chips
+- 회사별 기술 키워드에 Skills와 동일한 칩 스타일 적용
+- CRM 관련 산업 명칭 통일

@@ -133,13 +133,14 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
 .toc-top { display:block; border-top:1px solid var(--line); padding:9px 7px 0; margin-top:12px; color:var(--muted); text-decoration:none; font-size:.76rem; }
 .resume-section h2 { scroll-margin-top:12px; }
 /* Inline Markdown code is the single source for skill chips in GitHub and Pages.
-   The visual styling is scoped to Skills, not to technical code samples. */
+   Scope styling to the Skills table and the final skill-keyword paragraph of each experience entry. */
 .section-skills table { table-layout:fixed; }
 .section-skills table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .section-skills table td { padding:11px 0; vertical-align:middle; }
 .section-skills table td:first-child { width:22%; padding-right:15px; color:var(--muted); font-size:.84rem; }
 .section-skills table td:last-child { line-height:2; }
-.section-skills table code {
+.section-skills table code,
+.section-experience .resume-entry p:last-child code {
   display:inline-block; font:500 .82rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
   color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px;
   padding:4px 9px; margin:2px 3px 2px 0; white-space:normal; overflow-wrap:anywhere; max-width:100%;
@@ -172,11 +173,17 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
   .section-skills table td:first-child { width:100%; padding:0 0 4px; }
   .section-skills table td:last-child { padding:0; }
   .section-skills table td { border:0; }
-  .section-skills table code { font-size:.78rem; padding:4px 8px; }
+  .section-skills table code,
+  .section-experience .resume-entry p:last-child code { font-size:.78rem; padding:4px 8px; }
   .home footer { padding-bottom:58px; }
 }
 @media print {
   .resume-toc { display:none!important; }
-  .section-skills table code { padding:1px 4px; font-size:9pt; border:1px solid var(--line); }
+  .section-skills table code,
+  .section-experience .resume-entry p:last-child code { padding:1px 4px; font-size:9pt; border:1px solid var(--line); }
   .section-skills tr { break-inside:avoid; }
 }
+
+/* Career keywords share the Skills chip style and wrap naturally on small screens. */
+.section-experience .resume-entry p:last-child { line-height:2; }
+.section-experience .resume-entry p:last-child strong { color:var(--muted); font-size:.82rem; }

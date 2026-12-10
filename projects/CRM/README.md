@@ -5,7 +5,7 @@ permalink: /projects/CRM/
 source_path: projects/CRM/README.md
 ---
 
-# 미용산업 특화 CRM
+# 뷰티업 CRM
 
 ## Role
 상용 CRM 기능 개선 및 운영, 고객사 데이터 이관, 신규 기능의 설계 및 개발을 담당하였다.
