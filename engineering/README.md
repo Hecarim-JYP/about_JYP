@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Engineering decisions"
+permalink: /engineering/
+source_path: engineering/README.md
 ---
 
 # Engineering decisions
