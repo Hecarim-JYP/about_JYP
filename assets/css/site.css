@@ -15,15 +15,9 @@ a { color:var(--accent); text-underline-offset:4px; }
 a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
 .skip { position:absolute; top:-80px; left:12px; background:var(--paper); padding:8px; z-index:10; }
 .skip:focus { top:12px; }
-.top { border-bottom:1px solid var(--line); }
-nav { max-width:1040px; padding:17px 26px; margin:auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px; }
-nav a { text-decoration:none; color:var(--muted); }
-.brand { font-weight:730; letter-spacing:-.045em; font-size:17px; color:var(--ink); }
-.nav-links,.nav-actions { display:flex; gap:17px; align-items:center; flex-wrap:wrap; font-size:.8rem; }
-.nav-links a:hover { color:var(--accent); text-decoration:underline; }
-.theme-toggle,.print-button { font:inherit; cursor:pointer; background:none; color:var(--muted); border:0; padding:4px 0; }
-.theme-toggle[hidden],.print-button[hidden] { display:none; }
-.repo-link { border:1px solid var(--line); padding:5px 10px; border-radius:6px; color:var(--ink); }
+/* Utility controls are scoped to the sidebar, not a global header. */
+.theme-toggle,.print-button { font:inherit; cursor:pointer; background:none; color:var(--muted); border:0; }
+.theme-toggle[hidden],.print-button[hidden] { display:none!important; }
 .shell { max-width:970px; margin:auto; padding:57px 28px 54px; }
 .resume { max-width:900px; margin:auto; }
 .profile { padding:0 0 25px; }
@@ -84,13 +78,13 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
 .footer-links { display:flex; flex-wrap:wrap; gap:14px; }
 .footer-links a { color:var(--muted); text-decoration:none; }
 @media(max-width:970px) { footer { margin:0 28px 25px; } }
-@media(max-width:740px) { nav { gap:10px; padding:14px 20px; } .nav-links { order:3; width:100%; gap:17px; } .shell { padding:36px 20px 38px; } .resume-entry { grid-template-columns: minmax(105px,25%) minmax(0,1fr); column-gap:15px; } }
+@media(max-width:740px) { .shell { padding:36px 20px 38px; } .resume-entry { grid-template-columns: minmax(105px,25%) minmax(0,1fr); column-gap:15px; } }
 @media(max-width:520px) { .profile h1 { font-size:2.1rem; } .resume-section { margin-bottom:25px; padding-top:21px; } .resume-section h2 { font-size:1.35rem; } .section-highlights { padding:0; } .section-highlights ul { gap:7px; } .section-highlights li { padding:11px 9px; font-size:.72rem; } .section-highlights li strong { font-size:1.15rem; } .resume-entry { display:flex; flex-direction:column; gap:4px; padding:17px 0; } .resume-entry h3 { order:1; font-size:1.1rem; } .resume-entry h3+p { order:0; font-size:.77rem; } .resume-entry>* { order:2; } .resume-entry ul { padding-left:17px; } th,td { padding:9px 8px; font-size:.84rem; } footer { margin:0 20px 20px; } }
 @page { size:A4; margin:14mm; }
 @media print {
   :root,:root[data-theme="dark"] { color-scheme:light; --bg:#fff; --ink:#202422; --muted:#515951; --accent:#315641; --line:#d7dcd7; --soft:#f4f6f2; --paper:#fff; }
   body { font-size:10pt; line-height:1.5; }
-  .top,.page-tools,footer,.skip { display:none!important; }
+  .page-tools,footer,.skip { display:none!important; }
   .shell { max-width:none; padding:0; margin:0; }
   .profile { padding:0 0 12px; }
   .profile h1 { font-size:25pt; }
@@ -121,17 +115,22 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
 .project-references a { font-weight: 600; }
 .section-projects .resume-entry:last-of-type { border-bottom: 0; padding-bottom: 0; }
 
-/* A sticky, secondary table of contents leaves the main resume as the focus. */
+/* The sidebar is a secondary tool panel, separate from the reading column. */
 .resume-toc { color:var(--muted); font-size:.82rem; min-width:0; }
 .resume-toc details { border:1px solid var(--line); background:var(--paper); border-radius:10px; padding:12px; }
-.resume-toc summary { display:flex; align-items:center; justify-content:space-between; list-style:none; font-size:.78rem; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 7px; }
+.resume-toc summary { display:flex; align-items:center; justify-content:space-between; list-style:none; font-size:.82rem; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 7px; }
 .resume-toc summary::-webkit-details-marker { display:none; }
 .resume-toc details[open] .toc-chevron { transform:rotate(180deg); }
-.resume-toc .section-nav { display:flex; flex-direction:column; align-items:stretch; gap:2px; margin:8px 0 0; padding:0; max-width:none; }
-.section-nav a { display:block; padding:6px 9px; line-height:1.45; border-left:2px solid transparent; border-radius:3px; text-decoration:none; overflow-wrap:normal; }
+.widget-tools { display:flex; flex-direction:column; gap:2px; padding:0 0 12px; border-bottom:1px solid var(--line); }
+.widget-tools a,.widget-tools button { display:block; width:100%; padding:6px 8px; color:var(--muted); text-align:left; text-decoration:none; border:0; border-radius:5px; line-height:1.5; font:inherit; }
+.widget-tools .widget-home { font-size:.92rem; color:var(--ink); font-weight:740; letter-spacing:-.025em; margin-bottom:4px; }
+.widget-tools a:hover,.widget-tools button:hover { color:var(--accent); background:var(--soft); }
+.resume-toc .section-nav { display:flex; flex-direction:column; align-items:stretch; gap:2px; margin:12px 0 0; padding:0; }
+.toc-label { padding:4px 8px; font-size:.7rem; font-weight:650; color:var(--muted); }
+.section-nav a { display:block; padding:6px 8px; color:var(--muted); line-height:1.45; border-left:2px solid transparent; border-radius:3px; text-decoration:none; overflow-wrap:normal; }
 .section-nav a:hover { color:var(--accent); background:var(--soft); }
 .section-nav a[aria-current="location"] { color:var(--accent); border-left-color:var(--accent); background:var(--soft); font-weight:650; }
-.toc-top { display:block; border-top:1px solid var(--line); padding:9px 7px 0; margin-top:8px; color:var(--muted); text-decoration:none; font-size:.76rem; }
+.toc-top { display:block; border-top:1px solid var(--line); padding:9px 7px 0; margin-top:12px; color:var(--muted); text-decoration:none; font-size:.76rem; }
 .resume-section h2 { scroll-margin-top:12px; }
 /* Inline Markdown code is the single source for skill chips in GitHub and Pages.
    The visual styling is scoped to Skills, not to technical code samples. */
@@ -145,21 +144,26 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
   color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px;
   padding:4px 9px; margin:2px 3px 2px 0; white-space:normal; overflow-wrap:anywhere; max-width:100%;
 }
-@media screen and (min-width:1100px) {
-  .home .shell { max-width:1190px; display:grid; grid-template-columns:minmax(0,900px) 190px; column-gap:36px; align-items:start; }
-  .home .resume { grid-column:1; grid-row:1; width:100%; margin:0; }
-  .resume-toc { grid-column:2; grid-row:1; position:sticky; top:32px; }
-  .resume-toc details { border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 13px; }
-  .resume-toc summary { cursor:default; }
-  .resume-toc .toc-chevron { display:none; }
+/* Equal left and right gutters keep the content midpoint at 50% of the viewport.
+   The right gutter alone contains the sidebar; it cannot shift or overlap the resume. */
+@media screen and (min-width:1280px) {
+  .shell { max-width:none; display:grid; grid-template-columns:minmax(184px,1fr) minmax(0,900px) minmax(184px,1fr); column-gap:24px; align-items:start; padding:48px 24px 54px; }
+  .resume,.document-shell { grid-column:2; grid-row:1; width:100%; min-width:0; margin:0; }
+  .resume-toc { grid-column:3; grid-row:1; justify-self:start; position:sticky; top:32px; width:176px; max-height:calc(100vh - 64px); overflow-y:auto; }
+  .resume-toc details { border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 12px; background:transparent; }
+  .resume-toc summary { display:none; }
+  footer { max-width:min(900px,calc(100% - 464px)); }
 }
-@media screen and (max-width:1099px) {
+@media screen and (max-width:1279px) {
   .resume-toc { margin:0 0 24px; }
-  /* No JS: the contents stay accessible in normal document flow. */
+  /* Without JS, the menu stays accessible in normal document flow. */
   .resume-toc.toc-ready { position:fixed; bottom:max(16px,env(safe-area-inset-bottom)); right:16px; z-index:20; margin:0; width:min(230px,calc(100vw - 32px)); }
   .resume-toc.toc-ready details:not([open]) { width:max-content; margin-left:auto; }
-  .resume-toc.toc-ready details { box-shadow:0 4px 20px #00000016; max-height:70vh; overflow:auto; }
+  .resume-toc.toc-ready details { box-shadow:0 4px 20px #00000016; max-height:75vh; overflow:auto; }
   .resume-toc.toc-ready details:not([open]) summary { gap:20px; padding:3px 7px; }
+  .resume-toc details[open] summary { margin-bottom:10px; }
+  .shell { padding-bottom:72px; }
+  footer { padding-bottom:66px; }
 }
 @media screen and (max-width:520px) {
   .section-skills table,.section-skills tbody,.section-skills tr,.section-skills td { display:block; width:100%; }

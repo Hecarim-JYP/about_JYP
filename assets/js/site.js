@@ -31,9 +31,9 @@
   const toc = document.getElementById("resume-toc");
   if (toc) {
     const aside = toc.closest(".resume-toc");
-    const desktop = window.matchMedia("(min-width: 1100px)");
+    const desktop = window.matchMedia("(min-width: 1280px)");
     const links = Array.from(toc.querySelectorAll(".section-nav a"));
-    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    const sections = links.map(link => document.body.classList.contains("home") ? document.getElementById(link.hash.slice(1)) : null);
     function syncTocLayout() {
       toc.open = desktop.matches;
     }
@@ -42,6 +42,16 @@
     desktop.addEventListener("change", syncTocLayout);
     toc.querySelector("summary").addEventListener("click", event => {
       if (desktop.matches) event.preventDefault();
+    });
+    // On smaller screens, dismiss the menu after using an action or pressing Escape.
+    toc.querySelectorAll(".widget-tools button").forEach(button => button.addEventListener("click", () => {
+      if (!desktop.matches) toc.open = false;
+    }));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !desktop.matches && toc.open) {
+        toc.open = false;
+        toc.querySelector("summary").focus();
+      }
     });
     toc.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
       if (!desktop.matches) toc.open = false;
@@ -54,7 +64,7 @@
       sections.forEach((section, index) => {
         if (section && section.getBoundingClientRect().top <= threshold) active = index;
       });
-      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
+      if (sections.some(Boolean) && window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
       links.forEach((link, index) => {
         if (index === active) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");

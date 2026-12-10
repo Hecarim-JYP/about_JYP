@@ -13,37 +13,40 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210f">
-  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210f" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210g">
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210g" defer></script>
 </head>
 <body{% if page.home %} class="home"{% endif %}>
   <a class="skip" href="#content">본문으로 이동</a>
   {% assign source = page.source_path | default: page.path %}
-  <header class="top">
-    <nav aria-label="Main navigation">
-      <a class="brand" href="{{ '/' | relative_url }}">Jin Young Park</a>
-      <div class="nav-actions"><button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="색상 테마 변경">Theme</button>{% if page.home %}<button type="button" id="print-resume" class="print-button" hidden>Print / PDF</button>{% endif %}<a class="repo-link" href="https://github.com/Hecarim-JYP/about_JYP">GitHub ↗</a></div>
-    </nav>
-  </header>
   <div class="shell">
+    <!-- Navigation and utility actions are independent of the centered reading column. -->
+    <aside class="resume-toc" aria-label="이력서 탐색 및 도구">
+      <details id="resume-toc" open>
+        <summary>Menu <span class="toc-chevron" aria-hidden="true">⌄</span></summary>
+        <div class="widget-tools">
+          <a class="widget-home" href="{{ '/' | relative_url }}"{% if page.home %} aria-current="page"{% endif %}>Jin Young Park</a>
+          <button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="색상 테마 변경">Dark</button>
+          {% if page.home %}<button type="button" id="print-resume" class="print-button" hidden>Print / PDF</button>{% endif %}
+          <a class="repo-link" href="https://github.com/Hecarim-JYP/about_JYP">GitHub ↗</a>
+        </div>
+        <nav class="section-nav" aria-label="이력서 목차">
+          {% assign resume_url = '/' | relative_url %}
+          <span class="toc-label">Contents</span>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#introduce">Introduce</a>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#experience">Experience</a>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#projects">Projects</a>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#skills">Skills</a>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#personal-projects">Personal projects</a>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#activities">Activities</a>
+          <a href="{% unless page.home %}{{ resume_url }}{% endunless %}#education-certification">Education &amp; certification</a>
+        </nav>
+        <a class="toc-top" href="#content">↑ 맨 위로</a>
+      </details>
+    </aside>
     {% if page.home %}
       <!-- Present the single Markdown source as semantic sections and dated resume entries.
            The rendered content retains original heading anchors and relative links. -->
-      <aside class="resume-toc" aria-label="이력서 목차">
-        <details id="resume-toc" open>
-          <summary>목차 <span class="toc-chevron" aria-hidden="true">⌄</span></summary>
-          <nav class="section-nav" aria-label="페이지 내 이동">
-            <a href="#introduce">Introduce</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#personal-projects">Personal projects</a>
-            <a href="#activities">Activities</a>
-            <a href="#education-certification">Education &amp; certification</a>
-          </nav>
-          <a class="toc-top" href="#content">↑ 맨 위로</a>
-        </details>
-      </aside>
       <main id="content" class="resume">
         {% assign sections = content | split: '<h2' %}
         <header class="profile">{{ sections[0] }}</header>
@@ -66,8 +69,10 @@
         {% endfor %}
       </main>
     {% else %}
-      <div class="page-tools"><a href="{{ '/' | relative_url }}">← 이력서</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div>
-      <main id="content" class="document">{{ content }}</main>
+      <div class="document-shell">
+        <div class="page-tools"><a href="{{ '/' | relative_url }}">← 이력서</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div>
+        <main id="content" class="document">{{ content }}</main>
+      </div>
     {% endif %}
   </div>
   <footer><span>Jin Young Park · Software Engineer</span><div class="footer-links"><a href="https://www.linkedin.com/in/jin-young-park-317853454/">LinkedIn</a><a href="https://github.com/Hecarim-JYP">GitHub</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div></footer>
