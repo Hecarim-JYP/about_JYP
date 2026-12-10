@@ -105,3 +105,18 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
   a { color:var(--accent); }
   h1,h2,h3 { break-after:avoid; }
 }
+
+/* Keep the resume compact and place detailed technical references outside project entries. */
+@media screen {
+  .shell { padding-top: 43px; }
+  .resume-section { margin-bottom: 29px; padding-top: 22px; }
+  .section-highlights { padding-top: 0; }
+  .resume-section h2 { margin-bottom: 16px; }
+  .resume-entry { padding-top: 17px; padding-bottom: 17px; }
+  .resume-entry:first-of-type { padding-top: 0; }
+  .resume-entry:last-child { padding-bottom: 0; }
+}
+.project-references { font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 15px; padding: 12px 0 0; }
+.project-references p { margin: 0; }
+.project-references a { font-weight: 600; }
+.section-projects .resume-entry:last-of-type { border-bottom: 0; padding-bottom: 0; }

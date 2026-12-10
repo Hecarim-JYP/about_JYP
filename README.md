@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "박진영 | Software Engineer"
-description: "박진영의 실무 경력, 프로젝트, 시스템 설계 및 기술 기록."
+description: "박진영의 실무 경력, 프로젝트 및 기술 역량."
 permalink: /
 source_path: README.md
 home: true
@@ -12,7 +12,7 @@ home: true
 **Software Engineer**  
 Full-Stack Development · Software Architecture · Digital Transformation
 
-[LinkedIn](https://www.linkedin.com/in/jin-young-park-317853454/) · [GitHub](https://github.com/Hecarim-JYP) · [Blog](https://blog.naver.com/zerg_dark)
+[LinkedIn](https://www.linkedin.com/in/jin-young-park-317853454/) · [GitHub Portfolio](https://github.com/Hecarim-JYP/about_JYP) · [Blog](https://blog.naver.com/zerg_dark)
 
 [웹 이력서](https://hecarim-jyp.github.io/about_JYP/)
 
@@ -24,11 +24,9 @@ Full-Stack Development · Software Architecture · Digital Transformation
 
 ## Introduce
 
-업무에서 마주하는 문제를 소프트웨어로 해결하는 개발자 박진영입니다. 미용산업 CRM과 국방의료정보체계 개발을 거쳐 현재 코스메카코리아 IT전략팀에서 사내 시스템의 요구사항 분석, 설계, 개발, 배포 및 운영을 담당하고 있습니다.
+미용산업 CRM, 국방의료정보체계 개발을 거쳐 현재 코스메카코리아 IT전략팀에서 사내 업무 시스템을 구축하고 있습니다.
 
-React와 Java/Spring Boot, Node.js를 기반으로 업무 시스템을 구축하며, 데이터 모델링, 시스템 연계, 동시성 제어와 같은 설계 문제에도 관심을 두고 있습니다. 현업과 직접 소통하며 업무 흐름을 이해하고, 사용성과 유지보수성을 함께 고려하는 개발을 지향합니다.
-
-기술 학습과 프로젝트 회고는 Growth-Log에 꾸준히 기록하고 있습니다.
+React, Java/Spring Boot, Node.js를 중심으로 요구사항 분석부터 시스템 설계, 개발, 배포 및 운영까지 수행합니다. 현업과 직접 소통하며 업무의 문제를 파악하고, 데이터 정합성과 유지보수성을 고려한 시스템을 개발하는 데 관심을 두고 있습니다.
 
 _Last updated · 2026.12.10_
 
@@ -40,13 +38,11 @@ _Last updated · 2026.12.10_
 
 **IT전략팀 · Software Engineer**
 
-- 제조업 업무 시스템의 요구사항 분석, 아키텍처 설계, Full-Stack 개발 및 운영
-- 통합 시험관리 시스템(LTMS)과 전사 계약관리 시스템(CLPM) 구축
-- ERP·그룹웨어 연계, 데이터 마이그레이션 및 업무 프로세스 개선
+- 제조업 업무 시스템의 요구사항 분석, 개발 및 운영
+- LTMS·CLPM 구축 프로젝트의 시스템 설계 및 Full-Stack 개발
+- ERP·그룹웨어 연계 및 기존 업무 프로세스 개선
 
-**기술** — React · Node.js · Express · Java · Spring Boot · MariaDB · Docker · Nginx
-
-[상세 경력](career/cosmecca-korea.md)
+**Skill Keywords** — React · Node.js · Java · Spring Boot · MariaDB · Docker
 
 ### 와이즈테크놀로지
 
@@ -54,13 +50,11 @@ _Last updated · 2026.12.10_
 
 **Software Engineer**
 
-- 국방의료정보체계 성능개선 프로젝트 참여
-- 신체검사 업무의 데이터 모델링, API 및 화면 개발
-- 판정, 결과 조회, 통계 및 예약 관리 기능 개발
+- 국방의료정보체계(DEMIS) 성능개선 프로젝트 참여
+- 신체검사 업무의 데이터 모델링, API 및 사용자 화면 개발
+- 판정, 결과 조회, 통계 및 예약 관리 기능 구현
 
-**기술** — Java · Spring · MyBatis · Oracle · WebSquare
-
-[상세 경력](career/wise-technology.md)
+**Skill Keywords** — Java · Spring · MyBatis · Oracle · WebSquare
 
 ### 예스오예스
 
@@ -68,13 +62,11 @@ _Last updated · 2026.12.10_
 
 **개발팀 · Software Engineer**
 
-- 미용산업 특화 상용 CRM의 신규 기능 개발 및 운영
-- 고객사 요구사항 대응, 오류 개선 및 타사 데이터 이관
-- YouTube API 기반 콘텐츠 기능과 사용자 만족도 설문 기능 설계 및 개발
+- 미용산업 특화 상용 CRM 개발 및 운영
+- 고객 요구사항 기반 기능 개선 및 장애 대응
+- 고객 데이터 이관, 외부 API 연동 및 신규 서비스 기능 개발
 
-**기술** — Classic ASP · JavaScript · jQuery · MSSQL · IIS
-
-[상세 경력](career/yesoyes.md)
+**Skill Keywords** — Classic ASP · JavaScript · jQuery · MSSQL · IIS
 
 ## Projects
 
@@ -84,16 +76,10 @@ _Last updated · 2026.12.10_
 
 **코스메카코리아 · 단독 설계 및 개발**
 
-- 시험 의뢰, 결과 관리, 전자결재 및 성적서 발행의 전산화
-- 외부 시스템 연계를 분리하고 Application-Level Join, TTL Cache, Batch Fetch를 적용
-- Multi-Tenancy, 공통 결재 워크플로우 및 문서 출력 구조 설계
-- 기존 시험 데이터 이관과 정합성 검증
-
-**성과** — 시험 업무 5개 영역 통합. 주요 시험성적서 결재 소요시간 중앙값 1시간 미만.
-
-**기술** — React · Node.js · Express · MariaDB · MSSQL
-
-[상세 포트폴리오 및 Architecture](projects/LTMS/README.md)
+- 시험 의뢰부터 결과 관리, 전자결재, 성적서 발행까지 5개 시험 업무 영역 통합
+- 외부 시스템 연계 Gateway 및 Application-Level Join, Cache 기반 조회 구조 설계
+- 공통 결재·보고서 출력 구조 구축, 기존 데이터 이관 및 동시 수정에 따른 데이터 유실 방지
+- **성과:** 주요 시험성적서 결재 소요시간 중앙값 1시간 미만
 
 ### CLPM — 전사 계약관리 시스템
 
@@ -101,14 +87,9 @@ _Last updated · 2026.12.10_
 
 **코스메카코리아 · 시스템 설계 및 개발**
 
-- 계약 검토 요청, 담당자 배정, 승인, 체결 및 보관의 업무 흐름 통합
-- Optimistic Locking, Conditional Update 및 필드 단위 Conflict Resolution 구현
-- 역할, 데이터 범위 및 개별 접근 권한을 분리하고 감사 이력 정합성 확보
+- 계약 검토 요청, 담당자 배정, 승인, 체결 및 보관을 연결하는 업무 시스템 구축
 - ERP 기준정보 및 그룹웨어 결재 연계
-
-**기술** — React · Java · Spring Boot · MariaDB · Flyway
-
-[상세 포트폴리오 및 Architecture](projects/CLPM/README.md)
+- 동시성 제어, 필드 단위 충돌 복구 및 접근 권한 설계로 데이터 정합성과 협업 환경 개선
 
 ### DEMIS — 국방의료정보체계 성능개선
 
@@ -116,12 +97,8 @@ _Last updated · 2026.12.10_
 
 **와이즈테크놀로지 · 신체검사 업무 기능 개발**
 
-- 신체검사 판정, 결과 조회 및 통계, 예약 일정 관리
-- DB 설계와 API, 사용자 화면 개발
-
-**기술** — Java · Spring · MyBatis · Oracle · WebSquare
-
-[상세 포트폴리오](projects/DEMIS/README.md)
+- 신체검사 판정 및 결과 조회, 통계, 예약 일정 관리 기능 개발
+- 업무 요구사항에 따른 데이터 모델링, API 및 화면 구현
 
 ### 미용산업 특화 CRM
 
@@ -129,13 +106,10 @@ _Last updated · 2026.12.10_
 
 **예스오예스 · 신규 기능 개발 및 운영**
 
-- 고객사 요구사항 기반 CRM 개선 및 신규 기능 구현
-- 타사 Excel 기반 고객 데이터 이관
-- YouTube API 콘텐츠 제공 및 사용자 만족도 설문 기능 구현
+- Excel 기반 고객 데이터 이관 및 상용 CRM 기능 개선
+- YouTube API 기반 미용 콘텐츠 서비스와 사용자 만족도 설문 기능 개발
 
-**기술** — Classic ASP · JavaScript · MSSQL · IIS
-
-[상세 포트폴리오](projects/CRM/README.md)
+**기술 자료** — 상세 프로젝트 사례, 시스템 아키텍처 및 기술적 의사결정은 [GitHub 포트폴리오](https://github.com/Hecarim-JYP/about_JYP/tree/main/projects)와 [Engineering Notes](https://github.com/Hecarim-JYP/about_JYP/tree/main/engineering)에 정리하고 있습니다.
 
 ## Skills
 
@@ -149,21 +123,6 @@ _Last updated · 2026.12.10_
 | Engineering | System Design, REST API, RBAC, Concurrency Control, Caching, Testing |
 | Previous experience | Classic ASP, jQuery, WebSquare, IIS |
 
-## Engineering notes
-
-실무 프로젝트에서 경험한 기술적 의사결정을 문제, 대안, 선택 근거 및 Trade-off 중심으로 정리하고 있습니다.
-
-- [Application-Level Join](engineering/ADR-003.md)
-- [Optimistic Locking](engineering/ADR-004.md)
-- [Conditional Update](engineering/ADR-005.md)
-- [Field-level Conflict Resolution](engineering/ADR-010.md)
-
-- [Transaction Isolation & Lock Ordering](engineering/ADR-011.md)
-- [Test Effectiveness](engineering/ADR-012.md)
-- [Cache Policy](engineering/ADR-014.md)
-
-[전체 ADR 16개 보기](engineering/README.md)
-
 ## Personal projects
 
 ### Credit Island — 학점 아일랜드
@@ -172,37 +131,25 @@ _Last updated · 2026.12.10_
 
 **100분 해커톤 · 2인 팀 · 웹 개발**
 
-컴퓨터과학 전공 학습을 위한 웹 퀴즈 배틀 RPG. 8개 전공 과목, 퀴즈 자동 생성, 맵 탐험, 성장 시스템을 구현한 팀 프로젝트입니다.
+- 컴퓨터과학 8개 전공 과목을 기반으로 한 학습형 웹 퀴즈 배틀 RPG 공동 개발
+- 제한 시간 내 기획, MVP 구현 및 결과물 제출
+- **휴먼인기상 수상**
 
-**수상** — 휴먼인기상
+[GitHub](https://github.com/Hecarim-JYP/Credit_Island) · [회고](https://m.blog.naver.com/zerg_dark/224470940908)
 
-**기술** — JavaScript · HTML · CSS · Canvas API · LocalStorage
-
-[상세 포트폴리오](projects/Credit-Island/README.md) · [소스코드](https://github.com/Hecarim-JYP/Credit_Island) · [회고](https://m.blog.naver.com/zerg_dark/224470940908)
-
-## Articles & activities
+## Activities
 
 ### Growth-Log
 
 지속 활동
 
-기술 학습, 프로젝트 경험 및 문제 해결 과정을 기록하고 공유하는 개발 스터디 활동입니다.
-
-[블로그](https://blog.naver.com/zerg_dark)
+기술 학습, 프로젝트 경험 및 문제 해결 과정을 기록하고 공유하는 개발 스터디 활동. [블로그](https://blog.naver.com/zerg_dark)
 
 ### GDG Seoul DevFest Seoul 2026
 
 2026.12
 
-Builder Session 참여. AI 기반 개발 워크플로우, Agent 및 제품 개발 사례에 대한 학습과 회고.
-
-### 해커톤 휴먼인기상
-
-2026.11
-
-100분 자유주제 해커톤에서 학점 아일랜드(Credit Island)를 공동 개발하여 수상했습니다.
-
-[활동 상세](activities/README.md)
+Builder Session 참여 — AI 기반 개발 워크플로우, Agent 및 제품 개발 사례 학습.
 
 ## Education & certification
 

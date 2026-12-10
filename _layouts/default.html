@@ -13,8 +13,8 @@
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210d">
-  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210d" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210e">
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210e" defer></script>
 </head>
 <body{% if page.home %} class="home"{% endif %}>
   <a class="skip" href="#content">본문으로 이동</a>
@@ -25,8 +25,8 @@
       <div class="nav-links">
         <a href="{{ '/' | relative_url }}#experience">Experience</a>
         <a href="{{ '/' | relative_url }}#projects">Projects</a>
-        <a href="{{ '/engineering/' | relative_url }}">Notes</a>
-        <a href="{{ '/activities/' | relative_url }}">Activities</a>
+        <a href="{{ '/' | relative_url }}#skills">Skills</a>
+        <a href="{{ '/' | relative_url }}#activities">Activities</a>
       </div>
       <div class="nav-actions"><button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="색상 테마 변경">Theme</button>{% if page.home %}<button type="button" id="print-resume" class="print-button" hidden>Print / PDF</button>{% endif %}<a class="repo-link" href="https://github.com/Hecarim-JYP/about_JYP">GitHub ↗</a></div>
     </nav>
@@ -45,7 +45,13 @@
           <section class="resume-section{% if kind %} section-{{ kind | escape }}{% endif %}">
             <h2{{ blocks[0] }}
             {% for block in blocks offset:1 %}
-              <article class="resume-entry"><h3{{ block }}</article>
+              {% if kind == 'projects' and forloop.last %}
+                {% assign project_parts = block | split: '<p><strong>기술 자료</strong>' %}
+                <article class="resume-entry"><h3{{ project_parts[0] }}</article>
+                {% if project_parts.size > 1 %}<div class="project-references"><p><strong>기술 자료</strong>{{ project_parts[1] }}</div>{% endif %}
+              {% else %}
+                <article class="resume-entry"><h3{{ block }}</article>
+              {% endif %}
             {% endfor %}
           </section>
         {% endfor %}
