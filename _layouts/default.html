@@ -9,45 +9,52 @@
   <meta property="og:description" content="{{ summary | escape }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta name="theme-color" content="#faf9f7">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210c">
-  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210c" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=20261210d">
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v=20261210d" defer></script>
 </head>
 <body{% if page.home %} class="home"{% endif %}>
   <a class="skip" href="#content">본문으로 이동</a>
+  {% assign source = page.source_path | default: page.path %}
   <header class="top">
     <nav aria-label="Main navigation">
-      <a class="brand" href="{{ '/' | relative_url }}">Jin Young Park<span class="brand-dot">.</span></a>
+      <a class="brand" href="{{ '/' | relative_url }}">Jin Young Park</a>
       <div class="nav-links">
-        <a href="{{ '/' | relative_url }}"{% if page.home %} aria-current="page"{% endif %}>Home</a>
-        <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>Projects</a>
-        <a href="{{ '/engineering/' | relative_url }}"{% if page.url contains '/engineering/' %} aria-current="page"{% endif %}>Notes</a>
-        <a href="{{ '/activities/' | relative_url }}"{% if page.url contains '/activities/' %} aria-current="page"{% endif %}>Activities</a>
+        <a href="{{ '/' | relative_url }}#experience">Experience</a>
+        <a href="{{ '/' | relative_url }}#projects">Projects</a>
+        <a href="{{ '/engineering/' | relative_url }}">Notes</a>
+        <a href="{{ '/activities/' | relative_url }}">Activities</a>
       </div>
-      <div class="nav-actions"><button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="색상 테마 변경">Theme</button><a class="repo-link" href="https://github.com/Hecarim-JYP/about_JYP">GitHub ↗</a></div>
+      <div class="nav-actions"><button type="button" class="theme-toggle" id="theme-toggle" hidden aria-label="색상 테마 변경">Theme</button>{% if page.home %}<button type="button" id="print-resume" class="print-button" hidden>Print / PDF</button>{% endif %}<a class="repo-link" href="https://github.com/Hecarim-JYP/about_JYP">GitHub ↗</a></div>
     </nav>
   </header>
   <div class="shell">
-    {% assign source = page.source_path | default: page.path %}
     {% if page.home %}
-      <main id="content" class="landing">
-        <!-- Jekyll renders the Markdown once. Sections are grouped for presentation, never duplicated as separate HTML content. -->
+      <!-- Present the single Markdown source as semantic sections and dated resume entries.
+           The rendered content retains original heading anchors and relative links. -->
+      <main id="content" class="resume">
         {% assign sections = content | split: '<h2' %}
-        <section class="intro" aria-label="Introduction">{{ sections[0] }}</section>
+        <header class="profile">{{ sections[0] }}</header>
         {% for section in sections offset:1 %}
-          {% assign fragment = section | strip %}
+          {% assign blocks = section | split: '<h3' %}
+          {% assign fragment = blocks[0] | strip %}
           {% assign kind = fragment | split: '"' | slice: 1, 1 | first %}
-          <section class="home-section{% if kind %} section-{{ kind | escape }}{% endif %}"><h2{{ section }}</section>
+          <section class="resume-section{% if kind %} section-{{ kind | escape }}{% endif %}">
+            <h2{{ blocks[0] }}
+            {% for block in blocks offset:1 %}
+              <article class="resume-entry"><h3{{ block }}</article>
+            {% endfor %}
+          </section>
         {% endfor %}
       </main>
     {% else %}
-      <div class="page-tools"><span><a href="{{ '/' | relative_url }}">Home</a> / {{ page.title | escape }}</span><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div>
+      <div class="page-tools"><a href="{{ '/' | relative_url }}">← 이력서</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div>
       <main id="content" class="document">{{ content }}</main>
     {% endif %}
   </div>
-  <footer><span>Jin Young Park · Software Engineer</span><div class="footer-links"><a href="https://www.linkedin.com/in/jin-young-park-317853454/">LinkedIn</a><a href="https://github.com/Hecarim-JYP">GitHub</a><a href="https://blog.naver.com/zerg_dark">Growth-Log</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div></footer>
+  <footer><span>Jin Young Park · Software Engineer</span><div class="footer-links"><a href="https://www.linkedin.com/in/jin-young-park-317853454/">LinkedIn</a><a href="https://github.com/Hecarim-JYP">GitHub</a><a href="https://github.com/Hecarim-JYP/about_JYP/blob/main/{{ source | uri_escape }}">원본 Markdown ↗</a></div></footer>
 </body>
 </html>
