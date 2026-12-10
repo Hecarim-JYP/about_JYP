@@ -160,7 +160,11 @@ _Last updated · 2026.12.10_
 - [Conditional Update](engineering/ADR-005.md)
 - [Field-level Conflict Resolution](engineering/ADR-010.md)
 
-[전체 ADR 10개 보기](engineering/README.md)
+- [Transaction Isolation & Lock Ordering](engineering/ADR-011.md)
+- [Test Effectiveness](engineering/ADR-012.md)
+- [Cache Policy](engineering/ADR-014.md)
+
+[전체 ADR 16개 보기](engineering/README.md)
 
 ## Personal projects
 

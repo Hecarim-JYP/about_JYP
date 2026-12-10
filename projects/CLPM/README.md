@@ -77,4 +77,10 @@ flowchart TD
 
 동시성 제어는 모든 기능에 동일한 방식을 적용하는 것이 아니라 비즈니스 불변조건에 맞게 선택해야 한다. 충돌 이후의 복구 경험과 외부 연계 실패 처리도 데이터 무결성의 일부로 고려한다.
 
+## 08. 설계 의사결정과 후속 개선
+
+- [Transaction Isolation & Lock Ordering](../../engineering/ADR-011.md) — 실제 DB 경합 검증으로 복합 상태 변경의 잠금 및 격리 정책 정비.
+- [Test Effectiveness](../../engineering/ADR-012.md) — 단위 테스트의 통과와 실제 결함 검출력의 차이를 확인하고 회귀 검증 강화.
+- [External HTTP Contract](../../engineering/ADR-016.md) — 실제 HTTP 전송 방식의 차이를 재현해 연동 경계를 보완.
+
 [전체 프로젝트](../README.md) · [Engineering ADR](../../engineering/README.md)

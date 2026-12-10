@@ -79,4 +79,11 @@ flowchart LR
 
 업무 시스템은 기능의 완성도뿐 아니라 장애 시나리오, 데이터 정합성 및 유지보수 가능성을 함께 고려해야 한다. 향후 개선 효과는 사용자 피드백과 비교 가능한 운영 지표를 바탕으로 검증한다.
 
+## 08. 설계 의사결정과 후속 개선
+
+- [문서 단위 Optimistic Locking](../../engineering/ADR-004.md) — 실제 변경 이력을 검토해 동시 편집 방어 범위를 확대했다.
+- [Single Source of Truth](../../engineering/ADR-013.md) — 검색 상태, 공통 화면, 출력 원본의 일관성 확보.
+- [Cache Policy](../../engineering/ADR-014.md) — 표시용 데이터 캐시와 즉시성이 필요한 데이터의 설계 기준 분리.
+- [후속 보고서 생성 설계](../../engineering/ADR-015.md) — 설계 채택 후 착수 보류된 구조 개선안.
+
 [전체 프로젝트](../README.md) · [Engineering ADR](../../engineering/README.md)
