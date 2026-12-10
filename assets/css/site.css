@@ -33,7 +33,10 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-
 .section-highlights h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .section-highlights ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:0; list-style:none; }
 .section-highlights li { background:var(--soft); padding:16px 18px; border-radius:10px; color:var(--muted); font-size:.82rem; line-height:1.6; }
-.section-highlights li strong { display:block; font-size:1.55rem; font-weight:750; color:var(--ink); margin-bottom:4px; letter-spacing:-.04em; }
+.section-highlights li strong { display:block; font-size:1.55rem; font-weight:750; color:var(--ink); margin-bottom:4px; letter-spacing:-.04em; line-height:1.25; }
+.section-highlights li em { display:block; color:var(--accent); font-style:normal; font-weight:650; font-size:.8rem; line-height:1.45; margin-bottom:7px; }
+.section-highlights li br { display:none; }
+.section-highlights li p { margin:0; }
 .section-introduce p { max-width:82ch; }
 .section-introduce p:last-child { color:var(--muted); font-size:.78rem; }
 .resume-entry { display:grid; grid-template-columns: minmax(125px, 22%) minmax(0,1fr); column-gap:24px; align-items:start; margin:0; padding:20px 0 22px; border-bottom:1px solid var(--line); }
@@ -187,3 +190,16 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
 /* Career keywords share the Skills chip style and wrap naturally on small screens. */
 .section-experience .resume-entry p:last-child { line-height:2; }
 .section-experience .resume-entry p:last-child strong { color:var(--muted); font-size:.82rem; }
+
+/* Keep the three-line highlights legible; stack cards when descriptions cannot fit. */
+@media screen and (max-width:600px) {
+  .section-highlights ul { grid-template-columns:1fr; gap:8px; }
+  .section-highlights li { padding:13px 15px; font-size:.83rem; }
+  .section-highlights li strong { font-size:1.3rem; }
+  .section-highlights li em { font-size:.78rem; margin-bottom:5px; }
+}
+@media print {
+  .section-highlights li { break-inside:avoid; }
+  .section-highlights li strong { font-size:14pt; }
+  .section-highlights li em { font-size:9pt; }
+}

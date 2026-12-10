@@ -55,3 +55,7 @@ title: "Changelog"
 ## 2026-12 · Experience skill chips
 - 회사별 기술 키워드에 Skills와 동일한 칩 스타일 적용
 - CRM 관련 산업 명칭 통일
+
+## 2026-12 · Career highlights
+- 경력, End-to-End Engineering, AI-Assisted Engineering 중심으로 상단 핵심 역량 재구성
+- 카드별 세부 설명 및 모바일 가독성 개선
