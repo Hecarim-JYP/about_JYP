@@ -23,6 +23,10 @@
     });
   }
 
+  // Use the browser print dialog for PDF output; no external PDF service is needed.
+  const printButton = document.getElementById("print-resume");
+  if (printButton) { printButton.hidden = false; printButton.addEventListener("click", () => window.print()); }
+
   // Keep the original Mermaid text available even if rendering fails.
   const diagrams = Array.from(document.querySelectorAll("pre code.language-mermaid, .language-mermaid pre code"), (code, index) => {
     const pre = code.closest("pre");

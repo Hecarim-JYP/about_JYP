@@ -24,3 +24,6 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 - 최초 Pages 빌드 이후 홈, 프로젝트, ADR, 모바일 화면 및 테마 전환을 실제 브라우저에서 검증한다.
 - Mermaid CDN이 차단되면 다이어그램 원문을 그대로 읽을 수 있다.
 - LinkedIn 추천 콘텐츠에는 배포가 확인된 웹 URL과 GitHub 저장소 URL을 각각 등록한다.
+
+## Resume layout
+홈 README의 H2는 이력서 섹션으로, H3는 날짜와 상세 내용을 가진 항목으로 렌더링한다. 각 H3 바로 다음 문단에 기간 또는 항목 유형을 적는다. 경력·프로젝트 상세 Markdown은 기존 경로를 유지한다. Print / PDF는 브라우저 인쇄 기능을 사용한다. 프로필 사진은 본인 제공 및 공개 승인 후 추가한다.
