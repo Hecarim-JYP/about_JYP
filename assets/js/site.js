@@ -25,7 +25,17 @@
 
   // Use the browser print dialog for PDF output; no external PDF service is needed.
   const printButton = document.getElementById("print-resume");
-  if (printButton) { printButton.hidden = false; printButton.addEventListener("click", () => window.print()); }
+  if (printButton) {
+    printButton.hidden = false;
+    printButton.addEventListener("click", async () => {
+      // Let requested web fonts settle before opening the print dialog.
+      // A short timeout preserves printing even on a slow or blocked CDN.
+      if (document.fonts) {
+        await Promise.race([document.fonts.ready, new Promise(resolve => window.setTimeout(resolve, 1500))]);
+      }
+      window.print();
+    });
+  }
 
   // Track the visible resume section and collapse the mobile table of contents after navigation.
   const toc = document.getElementById("resume-toc");
@@ -107,7 +117,7 @@
       modulePromise ||= import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
       const { default: mermaid } = await modulePromise;
       if (sequence !== renderSequence) return;
-      mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme:activeTheme() === "dark" ? "dark" : "default" });
+      mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme:activeTheme() === "dark" ? "dark" : "default", fontFamily:getComputedStyle(root).getPropertyValue("--font-sans").trim() });
       for (const item of diagrams) {
         if (sequence !== renderSequence) return;
         try {
