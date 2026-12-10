@@ -30,7 +30,7 @@ flowchart TD
   C --> F[Enterprise integration]
 ```
 
-공개용 개념도이다. Controller는 요청 계약과 검증, Service는 업무 규칙과 트랜잭션, Repository는 데이터 접근을 담당한다. 상세 권한 정책과 내부 API는 공개 범위에서 제외했다.
+Controller는 요청 계약과 검증, Service는 업무 규칙과 트랜잭션, Repository는 데이터 접근을 담당한다.
 
 ## 04. Technical decisions
 
