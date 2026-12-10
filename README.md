@@ -12,7 +12,9 @@ home: true
 **Software Engineer**  
 Full-Stack Development · Software Architecture · Digital Transformation
 
-[LinkedIn](https://www.linkedin.com/in/jin-young-park-317853454/) · [GitHub](https://github.com/Hecarim-JYP) · [Blog](https://blog.naver.com/zerg_dark) · [웹 이력서](https://hecarim-jyp.github.io/about_JYP/)
+[LinkedIn](https://www.linkedin.com/in/jin-young-park-317853454/) · [GitHub](https://github.com/Hecarim-JYP) · [Blog](https://blog.naver.com/zerg_dark)
+
+[웹 이력서](https://hecarim-jyp.github.io/about_JYP/)
 
 ## Highlights
 
@@ -75,6 +77,8 @@ _Last updated · 2026.12.10_
 [상세 경력](career/yesoyes.md)
 
 ## Projects
+
+공개용 사례는 실제 업무 경험을 바탕으로 재구성했으며, 회사 내부 코드와 운영 환경 정보는 포함하지 않습니다.
 
 ### LTMS — 통합 시험관리 시스템
 
@@ -209,5 +213,3 @@ Builder Session 참여. AI 기반 개발 워크플로우, Agent 및 제품 개�
 ### SQLD (SQL Developer)
 
 자격증
-
-공개용 사례는 실제 업무 경험을 바탕으로 재구성했으며, 회사 내부 코드와 운영 환경 정보는 포함하지 않습니다.
