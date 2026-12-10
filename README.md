@@ -115,15 +115,26 @@ _Last updated · 2026.12.10_
 
 | 분야 | 기술 |
 |---|---|
-| Languages | Java, JavaScript, SQL |
-| Frontend | React, HTML, CSS, Vite |
-| Backend | Spring Boot, Node.js, Express, MyBatis |
-| Database | MariaDB, MySQL, MSSQL, Oracle, Flyway |
-| Infrastructure | Docker, Nginx, Linux, Git, GitHub |
-| Engineering | System Design, REST API, RBAC, Concurrency Control, Caching, Testing |
-| Previous experience | Classic ASP, jQuery, WebSquare, IIS |
+| Languages | `Java` `JavaScript` `SQL` |
+| Frontend | `React` `HTML` `CSS` `Vite` |
+| Backend | `Spring Boot` `Node.js` `Express` `MyBatis` |
+| Database | `MariaDB` `MySQL` `MSSQL` `Oracle` `Flyway` |
+| Infrastructure | `Docker` `Nginx` `Linux` `Git` `GitHub` |
+| Engineering | `System Design` `REST API` `RBAC` `Concurrency Control` `Caching` `Testing` |
+| Previous experience | `Classic ASP` `jQuery` `WebSquare` `IIS` |
 
 ## Personal projects
+
+### Anbu — 안부
+
+2026.10 – 개발 중
+
+**개인 프로젝트 · AI 기반 기억 회상 서비스**
+
+- 메시지·통화 녹음·사진 등 개인의 기록을 기반으로 추억을 간직하고 회상하는 대화 서비스 기획 및 설계
+- 소셜 로그인, 인격 프로필 관리, 파일 업로드 및 카카오톡 대화 전처리 구현
+- 실제 기록에 근거한 RAG 대화 기능을 MVP 목표로 설정하고 음성·영상 통화 기능을 단계적으로 설계
+- **기술:** React · TypeScript · Java · Spring Boot · Python · MariaDB · AWS S3 / Bedrock(연동 설계)
 
 ### Credit Island — 학점 아일랜드
 

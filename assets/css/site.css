@@ -120,3 +120,59 @@ footer { max-width:900px; margin:0 auto 25px; border-top:1px solid var(--line); 
 .project-references p { margin: 0; }
 .project-references a { font-weight: 600; }
 .section-projects .resume-entry:last-of-type { border-bottom: 0; padding-bottom: 0; }
+
+/* A sticky, secondary table of contents leaves the main resume as the focus. */
+.resume-toc { color:var(--muted); font-size:.82rem; min-width:0; }
+.resume-toc details { border:1px solid var(--line); background:var(--paper); border-radius:10px; padding:12px; }
+.resume-toc summary { display:flex; align-items:center; justify-content:space-between; list-style:none; font-size:.78rem; font-weight:700; color:var(--ink); cursor:pointer; padding:4px 7px; }
+.resume-toc summary::-webkit-details-marker { display:none; }
+.resume-toc details[open] .toc-chevron { transform:rotate(180deg); }
+.resume-toc .section-nav { display:flex; flex-direction:column; align-items:stretch; gap:2px; margin:8px 0 0; padding:0; max-width:none; }
+.section-nav a { display:block; padding:6px 9px; line-height:1.45; border-left:2px solid transparent; border-radius:3px; text-decoration:none; overflow-wrap:normal; }
+.section-nav a:hover { color:var(--accent); background:var(--soft); }
+.section-nav a[aria-current="location"] { color:var(--accent); border-left-color:var(--accent); background:var(--soft); font-weight:650; }
+.toc-top { display:block; border-top:1px solid var(--line); padding:9px 7px 0; margin-top:8px; color:var(--muted); text-decoration:none; font-size:.76rem; }
+.resume-section h2 { scroll-margin-top:12px; }
+/* Inline Markdown code is the single source for skill chips in GitHub and Pages.
+   The visual styling is scoped to Skills, not to technical code samples. */
+.section-skills table { table-layout:fixed; }
+.section-skills table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.section-skills table td { padding:11px 0; vertical-align:middle; }
+.section-skills table td:first-child { width:22%; padding-right:15px; color:var(--muted); font-size:.84rem; }
+.section-skills table td:last-child { line-height:2; }
+.section-skills table code {
+  display:inline-block; font:500 .82rem/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+  color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:6px;
+  padding:4px 9px; margin:2px 3px 2px 0; white-space:normal; overflow-wrap:anywhere; max-width:100%;
+}
+@media screen and (min-width:1100px) {
+  .home .shell { max-width:1190px; display:grid; grid-template-columns:minmax(0,900px) 190px; column-gap:36px; align-items:start; }
+  .home .resume { grid-column:1; grid-row:1; width:100%; margin:0; }
+  .resume-toc { grid-column:2; grid-row:1; position:sticky; top:32px; }
+  .resume-toc details { border:0; border-left:1px solid var(--line); border-radius:0; padding:0 0 0 13px; }
+  .resume-toc summary { cursor:default; }
+  .resume-toc .toc-chevron { display:none; }
+}
+@media screen and (max-width:1099px) {
+  .resume-toc { margin:0 0 24px; }
+  /* No JS: the contents stay accessible in normal document flow. */
+  .resume-toc.toc-ready { position:fixed; bottom:max(16px,env(safe-area-inset-bottom)); right:16px; z-index:20; margin:0; width:min(230px,calc(100vw - 32px)); }
+  .resume-toc.toc-ready details:not([open]) { width:max-content; margin-left:auto; }
+  .resume-toc.toc-ready details { box-shadow:0 4px 20px #00000016; max-height:70vh; overflow:auto; }
+  .resume-toc.toc-ready details:not([open]) summary { gap:20px; padding:3px 7px; }
+}
+@media screen and (max-width:520px) {
+  .section-skills table,.section-skills tbody,.section-skills tr,.section-skills td { display:block; width:100%; }
+  .section-skills table tr { border-bottom:1px solid var(--line); padding:8px 0; }
+  .section-skills table tr:last-child { border:0; }
+  .section-skills table td:first-child { width:100%; padding:0 0 4px; }
+  .section-skills table td:last-child { padding:0; }
+  .section-skills table td { border:0; }
+  .section-skills table code { font-size:.78rem; padding:4px 8px; }
+  .home footer { padding-bottom:58px; }
+}
+@media print {
+  .resume-toc { display:none!important; }
+  .section-skills table code { padding:1px 4px; font-size:9pt; border:1px solid var(--line); }
+  .section-skills tr { break-inside:avoid; }
+}

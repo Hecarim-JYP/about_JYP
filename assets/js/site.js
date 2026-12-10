@@ -27,6 +27,48 @@
   const printButton = document.getElementById("print-resume");
   if (printButton) { printButton.hidden = false; printButton.addEventListener("click", () => window.print()); }
 
+  // Track the visible resume section and collapse the mobile table of contents after navigation.
+  const toc = document.getElementById("resume-toc");
+  if (toc) {
+    const aside = toc.closest(".resume-toc");
+    const desktop = window.matchMedia("(min-width: 1100px)");
+    const links = Array.from(toc.querySelectorAll(".section-nav a"));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    function syncTocLayout() {
+      toc.open = desktop.matches;
+    }
+    syncTocLayout();
+    aside.classList.add("toc-ready");
+    desktop.addEventListener("change", syncTocLayout);
+    toc.querySelector("summary").addEventListener("click", event => {
+      if (desktop.matches) event.preventDefault();
+    });
+    toc.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      if (!desktop.matches) toc.open = false;
+    }));
+    let pending = false;
+    function markCurrent() {
+      pending = false;
+      let active = -1;
+      const threshold = Math.min(160, window.innerHeight * 0.25);
+      sections.forEach((section, index) => {
+        if (section && section.getBoundingClientRect().top <= threshold) active = index;
+      });
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.length - 1;
+      links.forEach((link, index) => {
+        if (index === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function requestUpdate() {
+      if (!pending) { pending = true; window.requestAnimationFrame(markCurrent); }
+    }
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("hashchange", requestUpdate);
+    markCurrent();
+  }
+
   // Keep the original Mermaid text available even if rendering fails.
   const diagrams = Array.from(document.querySelectorAll("pre code.language-mermaid, .language-mermaid pre code"), (code, index) => {
     const pre = code.closest("pre");
