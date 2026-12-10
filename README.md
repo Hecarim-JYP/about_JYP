@@ -24,7 +24,7 @@ Full-Stack Development · Software Architecture · Digital Transformation
 
 ## Introduce
 
-사용자의 관점에서 문제를 바라보고, 기술을 통해 더 나은 경험을 제공하는 Software Engineer 박진영입니다. 미용산업 CRM과 국방의료정보체계 개발을 거쳐 현재 코스메카코리아 IT전략팀에서 엔터프라이즈 시스템을 구축하고 있습니다.
+사용자의 관점에서 문제를 바라보고, 기술을 통해 더 나은 경험을 제공하는 Software Engineer 박진영입니다. 뷰티업 CRM과 국방의료정보체계 개발을 거쳐 현재 코스메카코리아 IT전략팀에서 엔터프라이즈 시스템을 구축하고 있습니다.
 
 요구사항 분석부터 아키텍처 설계, 개발, 배포 및 운영까지 전 과정을 수행하며, 사용 편의성과 데이터 정합성, 확장성, 유지보수성을 함께 고려합니다. 기술 자체보다 기술을 통해 사용자에게 어떤 가치를 제공할 수 있는지를 중요하게 생각합니다.
 
@@ -44,7 +44,7 @@ _Last updated · 2026.12.10_
 - LTMS·CLPM 구축 프로젝트의 시스템 설계 및 Full-Stack 개발
 - ERP·그룹웨어 연계 및 기존 업무 프로세스 개선
 
-**Skill Keywords** — React · Node.js · Java · Spring Boot · MariaDB · Docker
+**Skill Keywords** — `React` `Node.js` `Java` `Spring Boot` `MariaDB` `Docker`
 
 ### 와이즈테크놀로지
 
@@ -56,7 +56,7 @@ _Last updated · 2026.12.10_
 - 신체검사 업무의 데이터 모델링, API 및 사용자 화면 개발
 - 판정, 결과 조회, 통계 및 예약 관리 기능 구현
 
-**Skill Keywords** — Java · Spring · MyBatis · Oracle · WebSquare
+**Skill Keywords** — `Java` `Spring` `MyBatis` `Oracle` `WebSquare`
 
 ### 예스오예스
 
@@ -64,11 +64,11 @@ _Last updated · 2026.12.10_
 
 **개발팀 · Software Engineer**
 
-- 미용산업 특화 상용 CRM 개발 및 운영
+- 뷰티업 상용 CRM 개발 및 운영
 - 고객 요구사항 기반 기능 개선 및 장애 대응
 - 고객 데이터 이관, 외부 API 연동 및 신규 서비스 기능 개발
 
-**Skill Keywords** — Classic ASP · JavaScript · jQuery · MSSQL · IIS
+**Skill Keywords** — `Classic ASP` `JavaScript` `jQuery` `MSSQL` `IIS`
 
 ## Projects
 
@@ -102,7 +102,7 @@ _Last updated · 2026.12.10_
 - 신체검사 판정 및 결과 조회, 통계, 예약 일정 관리 기능 개발
 - 업무 요구사항에 따른 데이터 모델링, API 및 화면 구현
 
-### 미용산업 특화 CRM
+### 뷰티업 CRM
 
 2022.11 – 2024.01
 
