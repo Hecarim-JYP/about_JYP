@@ -1,0 +1,51 @@
+<!-- Cards are rendered at build time; filtering is an optional enhancement. -->
+<main id="content" class="notes-main document-shell">
+  <div class="notes-breadcrumb"><a href="{{ '/' | relative_url }}">Resume</a><span aria-hidden="true">/</span><span>Engineering Notes</span></div>
+  <header class="notes-intro">
+    <p class="notes-eyebrow">JIN YOUNG PARK · ENGINEERING JOURNAL</p>
+    <h1>Engineering Notes<span class="notes-period">.</span></h1>
+    <p class="notes-lead">어떤 기술을 사용했는지보다, 왜 그 기술을 선택했는지에 대한 기록입니다.</p>
+    <p class="notes-description">실제 시스템을 설계하고 운영하며 마주한 문제, 검토한 대안, 검증 과정과 그 안에서 배운 점을 정리합니다. 처음의 판단이 틀렸을 때 무엇을 바꾸었는지, 무엇을 선택하지 않았는지도 함께 남깁니다.</p>
+  </header>
+  <section id="note-archive" aria-labelledby="archive-title">
+    <div class="notes-section-heading"><h2 id="archive-title">Architecture &amp; engineering</h2><span class="notes-count">{{ site.data.engineering.notes.size }} records</span></div>
+    <div id="notes-controls" hidden>
+      <div class="notes-search-row">
+        <label class="notes-search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">기술 기록 검색</span><input id="note-query" type="search" placeholder="주제, 기술 키워드 검색" autocomplete="off"></label>
+        <button id="notes-clear" type="button">초기화</button>
+      </div>
+      <div class="notes-filters" role="group" aria-label="주제별 필터">
+        <button type="button" data-category="all" aria-pressed="true">All</button>
+        {% for category in site.data.engineering.categories %}<button type="button" data-category="{{ category.id }}">{{ category.label }}</button>{% endfor %}
+      </div>
+      <p id="notes-results" class="notes-results" role="status" aria-live="polite"></p>
+    </div>
+    <div class="notes-grid" id="notes-grid">
+      {% for note in site.data.engineering.notes %}
+        {% assign article = site.pages | where: "path", note.path | first %}
+        {% assign category = site.data.engineering.categories | where: "id", note.category | first %}
+        {% if article %}
+          <article class="note-card{% if forloop.first %} note-card-featured{% endif %}" data-category="{{ note.category }}" data-search="{{ note.id | escape }} {{ article.title | escape }} {{ category.label | escape }} {{ note.question | escape }} {{ note.summary | escape }} {{ note.tags | join: ' ' | escape }}">
+            <a class="note-card-link" href="{{ article.url | relative_url }}">
+              <div class="note-meta"><span>ADR-{{ note.id }}</span><span>{{ category.label }}</span>{% if forloop.first %}<span class="note-feature-label">추천 기록</span>{% endif %}</div>
+              <h3>{{ note.title | escape }}</h3>
+              <p class="note-question">{{ note.question | escape }}</p>
+              <p class="note-summary">{{ note.summary | escape }}</p>
+              <div class="note-card-bottom"><div class="note-tags">{% for tag in note.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div><span class="note-arrow" aria-hidden="true">↗</span></div>
+              {% if note.state %}<p class="note-state">{{ note.state }}</p>{% endif %}
+            </a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <p id="notes-empty" hidden>검색 조건에 맞는 글이 없습니다. 다른 키워드나 카테고리를 선택해 보세요.</p>
+  </section>
+  <section id="reading-guide" class="reading-guide" aria-labelledby="reading-title">
+    <h2 id="reading-title">Reading paths</h2>
+    <p>하나의 문제를 다른 관점에서 살펴보고 싶을 때, 아래 순서로 읽어보세요.</p>
+    {% assign paths = "004,010,011|002,003,014,016|012,013|007,015" | split: "|" %}
+    {% assign labels = "동시 수정과 정합성|외부 연계와 캐시|검증과 공통 규칙|업무 모델과 후속 작업" | split: "|" %}
+    {% for track in paths %}<div class="reading-path"><h3>{{ labels[forloop.index0] }}</h3><div>{% assign ids = track | split: "," %}{% for id in ids %}{% assign item = site.data.engineering.notes | where: "id", id | first %}{% assign target = site.pages | where: "path", item.path | first %}{% if target %}<a href="{{ target.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> → </span>{% endunless %}{% endif %}{% endfor %}</div></div>{% endfor %}
+  </section>
+  <div class="notes-end"><span>설계의 판단과 검증은 각 기록의 시점을 기준으로 설명합니다.</span><a href="https://github.com/Hecarim-JYP/about_JYP/tree/main/engineering">GitHub Markdown ↗</a></div>
+</main>

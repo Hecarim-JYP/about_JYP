@@ -1,0 +1,303 @@
+{
+  "categories": [
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "description": "설계와 구조"
+    },
+    {
+      "id": "database",
+      "label": "Database & Concurrency",
+      "description": "데이터와 동시성"
+    },
+    {
+      "id": "integration",
+      "label": "Integration",
+      "description": "시스템 연계"
+    },
+    {
+      "id": "quality",
+      "label": "Software Quality",
+      "description": "검증과 품질"
+    },
+    {
+      "id": "operations",
+      "label": "Operations",
+      "description": "배포와 운영"
+    }
+  ],
+  "notes": [
+    {
+      "id": "011",
+      "category": "database",
+      "title": "Transaction Isolation & Lock Ordering",
+      "question": "잠금을 걸었는데도 왜 이전 상태를 읽는가?",
+      "summary": "실제 DB 경합을 재현하며 격리 수준, Gap Lock, 잠금 순서에 대한 가정을 수정했다.",
+      "tags": [
+        "Isolation",
+        "Deadlock"
+      ],
+      "related": [
+        "005",
+        "012"
+      ],
+      "path": "engineering/ADR-011.md",
+      "state": null
+    },
+    {
+      "id": "010",
+      "category": "database",
+      "title": "Conflict Resolution",
+      "question": "충돌을 감지하는 것만으로 사용자의 입력을 보호할 수 있을까?",
+      "summary": "두 시스템의 데이터 구조에 따라 문서 단위 거부와 필드 단위 병합을 선택했다.",
+      "tags": [
+        "Conflict UX",
+        "Three-way merge"
+      ],
+      "related": [
+        "004",
+        "011"
+      ],
+      "path": "engineering/ADR-010.md",
+      "state": null
+    },
+    {
+      "id": "012",
+      "category": "quality",
+      "title": "Test Effectiveness",
+      "question": "테스트가 통과했다는 사실은 무엇을 증명하는가?",
+      "summary": "실제 DB와 브라우저 검증, 결함 주입을 통해 회귀 테스트의 검출력을 확인했다.",
+      "tags": [
+        "Fault injection",
+        "Regression test"
+      ],
+      "related": [
+        "011",
+        "016"
+      ],
+      "path": "engineering/ADR-012.md",
+      "state": "검증 경험"
+    },
+    {
+      "id": "014",
+      "category": "architecture",
+      "title": "Cache Policy",
+      "question": "성능을 위해 데이터의 즉시성을 포기해도 되는가?",
+      "summary": "캐시의 적용과 기각을 데이터 일관성 요구 및 실측을 바탕으로 판단했다.",
+      "tags": [
+        "Consistency",
+        "Trade-off"
+      ],
+      "related": [
+        "003",
+        "006"
+      ],
+      "path": "engineering/ADR-014.md",
+      "state": "구현 · 대안 기각"
+    },
+    {
+      "id": "003",
+      "category": "integration",
+      "title": "Application-Level Join",
+      "question": "서로 다른 데이터베이스의 정보를 어떻게 효율적으로 결합할 것인가?",
+      "summary": "Batch Fetch, TTL Cache, In-flight Coalescing으로 외부 조회 구조를 개선했다.",
+      "tags": [
+        "Caching",
+        "Batch Fetch"
+      ],
+      "related": [
+        "002",
+        "014"
+      ],
+      "path": "engineering/ADR-003.md",
+      "state": null
+    },
+    {
+      "id": "016",
+      "category": "integration",
+      "title": "External HTTP Contract",
+      "question": "Mock이 통과한 HTTP 요청은 실제 연동에서도 동작하는가?",
+      "summary": "전송 방식 차이를 대조 실험으로 재현하고 실제 HTTP 계약을 검증했다.",
+      "tags": [
+        "HTTP",
+        "Integration test"
+      ],
+      "related": [
+        "002",
+        "012"
+      ],
+      "path": "engineering/ADR-016.md",
+      "state": null
+    },
+    {
+      "id": "004",
+      "category": "database",
+      "title": "Optimistic Locking",
+      "question": "정상적으로 커밋된 트랜잭션도 데이터를 유실할 수 있다.",
+      "summary": "복합 문서의 저장과 삭제를 보호하기 위해 문서 단위 버전 경계를 정립했다.",
+      "tags": [
+        "Lost Update",
+        "Versioning"
+      ],
+      "related": [
+        "010",
+        "011"
+      ],
+      "path": "engineering/ADR-004.md",
+      "state": null
+    },
+    {
+      "id": "005",
+      "category": "database",
+      "title": "Conditional Update",
+      "question": "조회 시점의 조건이 저장 시점에도 유효한가?",
+      "summary": "업무 상태 전이의 경쟁 조건을 원자적 UPDATE로 방어하고 한계를 검토했다.",
+      "tags": [
+        "TOCTOU",
+        "Atomic update"
+      ],
+      "related": [
+        "004",
+        "011"
+      ],
+      "path": "engineering/ADR-005.md",
+      "state": null
+    },
+    {
+      "id": "001",
+      "category": "architecture",
+      "title": "Multi-Tenancy",
+      "question": "계층을 분리하는 것만으로 데이터 격리가 보장되는가?",
+      "summary": "조직 소속과 데이터 소유권을 구분하고 공통 접근 경계를 설계한 경험.",
+      "tags": [
+        "Data isolation",
+        "Domain boundary"
+      ],
+      "related": [
+        "006",
+        "011"
+      ],
+      "path": "engineering/ADR-001.md",
+      "state": null
+    },
+    {
+      "id": "006",
+      "category": "architecture",
+      "title": "Access Control",
+      "question": "역할만으로 모든 데이터 접근 요구를 표현할 수 있을까?",
+      "summary": "역할, 접근 범위, 개별 권한을 분리하여 권한 모델을 발전시켰다.",
+      "tags": [
+        "RBAC",
+        "Scope"
+      ],
+      "related": [
+        "001",
+        "014"
+      ],
+      "path": "engineering/ADR-006.md",
+      "state": null
+    },
+    {
+      "id": "007",
+      "category": "architecture",
+      "title": "Reusable Workflow",
+      "question": "공통화한 결재 엔진은 실제 업무의 의미를 보존하는가?",
+      "summary": "결재 대상과 기안 단계의 정체성을 다시 정의하며 업무 모델을 개선했다.",
+      "tags": [
+        "Workflow",
+        "Domain modeling"
+      ],
+      "related": [
+        "013",
+        "015"
+      ],
+      "path": "engineering/ADR-007.md",
+      "state": null
+    },
+    {
+      "id": "013",
+      "category": "architecture",
+      "title": "Single Source of Truth",
+      "question": "중복 구현을 줄이는 것과 정본을 만드는 것은 같은가?",
+      "summary": "검색 상태, 보고서 출력, 공통 규칙을 관심사별로 정리한 경험.",
+      "tags": [
+        "SSOT",
+        "Refactoring"
+      ],
+      "related": [
+        "007",
+        "009"
+      ],
+      "path": "engineering/ADR-013.md",
+      "state": null
+    },
+    {
+      "id": "009",
+      "category": "database",
+      "title": "Data Migration",
+      "question": "데이터 이관은 다시 실행해도 안전해야 한다.",
+      "summary": "원본 의미, 식별자 추적, 재처리 범위 및 DDL·DML 경계를 고려했다.",
+      "tags": [
+        "Migration",
+        "Data integrity"
+      ],
+      "related": [
+        "008",
+        "013"
+      ],
+      "path": "engineering/ADR-009.md",
+      "state": null
+    },
+    {
+      "id": "008",
+      "category": "operations",
+      "title": "Container Deployment",
+      "question": "컨테이너가 정상 기동하면 배포가 완료된 것인가?",
+      "summary": "DNS, 캐시, 마이그레이션, 실행 환경 차이에서 배운 배포 검증 원칙.",
+      "tags": [
+        "Docker",
+        "Smoke test"
+      ],
+      "related": [
+        "009",
+        "012"
+      ],
+      "path": "engineering/ADR-008.md",
+      "state": null
+    },
+    {
+      "id": "002",
+      "category": "integration",
+      "title": "Integration Gateway",
+      "question": "외부 시스템의 변화와 장애를 어디에서 흡수할 것인가?",
+      "summary": "도메인 서비스와 외부 연계 책임을 분리하고 실패 정책을 설계했다.",
+      "tags": [
+        "Gateway",
+        "Fault isolation"
+      ],
+      "related": [
+        "003",
+        "016"
+      ],
+      "path": "engineering/ADR-002.md",
+      "state": null
+    },
+    {
+      "id": "015",
+      "category": "architecture",
+      "title": "Report Generation",
+      "question": "브라우저가 종료되어도 후속 작업을 완료할 수 있는가?",
+      "summary": "공통 출력 원본을 유지하면서 PDF 생성을 서버 작업으로 분리하는 설계안.",
+      "tags": [
+        "Async workflow",
+        "Idempotency"
+      ],
+      "related": [
+        "007",
+        "013"
+      ],
+      "path": "engineering/ADR-015.md",
+      "state": "설계 채택 · 착수 보류"
+    }
+  ]
+}

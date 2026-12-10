@@ -31,3 +31,6 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 메인 이력서의 경력 항목은 자체 완결형으로 유지하며 상세 경력 페이지 링크를 추가하지 않는다. 프로젝트 기술 상세 및 ADR은 GitHub 저장소로 연결하고 메인에는 역할·구현·성과만 요약한다. 섹션 이동은 우측 목차를 사용한다. 모바일에서는 접이식 목차를 사용하며 섹션을 추가하거나 이름을 변경하면 목차 앵커도 함께 수정한다. Skills 표와 Experience의 마지막 Skill Keywords 문단에 있는 기술 이름은 각각 Markdown 인라인 코드로 구분한다. 두 영역은 동일한 칩 스타일을 사용한다.
 
 본문은 좌우 대칭 여백을 사용해 뷰포트 중앙에 배치한다. 1280px 이상에서는 우측 여백에 고정 목차와 홈·테마·인쇄·GitHub 도구를 표시하고, 그 미만에서는 접이식 우측 하단 메뉴로 전환한다. CSS와 JS의 반응형 기준을 함께 유지한다.
+
+## Engineering Notes
+`engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다. 미구현 설계는 완료로 표현하지 않는다.
