@@ -20,7 +20,7 @@ Full-Stack Development · Software Architecture · Digital Transformation
 
 - **3년+**  
   *Professional Experience*  
-  뷰티·국방의료·제조 분야의 소프트웨어 개발 및 시스템 운영 경험
+  뷰티·의료·제조 분야의 소프트웨어 개발 및 시스템 운영 경험
 - **End-to-End**  
   *Software Engineering*  
   요구사항 분석부터 아키텍처 설계, 개발, 배포 및 운영까지 전 과정 수행
@@ -30,7 +30,7 @@ Full-Stack Development · Software Architecture · Digital Transformation
 
 ## Introduce
 
-사용자의 관점에서 문제를 바라보고, 기술을 통해 더 나은 경험을 제공하는 Software Engineer 박진영입니다. 뷰티업 CRM과 국방의료정보체계 개발을 거쳐 현재 코스메카코리아 IT전략팀에서 엔터프라이즈 시스템을 구축하고 있습니다.
+사용자의 관점에서 문제를 바라보고, 기술을 통해 더 나은 경험을 제공하는 Software Engineer 박진영입니다. 뷰티업 CRM과 의료정보시스템 개발을 거쳐 현재 코스메카코리아 IT전략팀에서 엔터프라이즈 시스템을 구축하고 있습니다.
 
 요구사항 분석부터 아키텍처 설계, 개발, 배포 및 운영까지 전 과정을 수행하며, 사용 편의성과 데이터 정합성, 확장성, 유지보수성을 함께 고려합니다. 기술 자체보다 기술을 통해 사용자에게 어떤 가치를 제공할 수 있는지를 중요하게 생각합니다.
 
@@ -58,7 +58,7 @@ _Last updated · 2026.12.10_
 
 **Software Engineer**
 
-- 국방의료정보체계(DEMIS) 성능개선 프로젝트 참여
+- 의료정보시스템 성능개선 프로젝트 참여
 - 신체검사 업무의 데이터 모델링, API 및 사용자 화면 개발
 - 판정, 결과 조회, 통계 및 예약 관리 기능 구현
 
@@ -99,7 +99,7 @@ _Last updated · 2026.12.10_
 - Optimistic Locking, Conditional Update 및 사용자 입력 보존을 고려한 충돌 복구 기능 구현
 - 데이터 접근 제어 및 감사 이력을 고려한 애플리케이션 설계
 
-### DEMIS — 국방의료정보체계 성능개선
+### 의료정보시스템 성능개선
 
 2024.04 – 2025.04
 

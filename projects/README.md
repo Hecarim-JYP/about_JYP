@@ -14,7 +14,7 @@ source_path: projects/README.md
 |---|---|---|
 | [통합 시험관리 시스템](lab-management/README.md) | 시스템 설계 및 개발 총괄 | System Integration, Workflow, Migration |
 | [전사 계약관리 시스템](contract-management/README.md) | 시스템 설계 및 개발 총괄 | Concurrency Control, Data Integrity, Lifecycle |
-| [DEMIS](DEMIS/README.md) | 신체검사 업무 기능 개발 | Java, Spring, Oracle |
+| [의료정보시스템 성능개선](medical-information-system/README.md) | 신체검사 업무 기능 개발 | Java, Spring, Oracle |
 | [CRM](CRM/README.md) | 신규 기능·운영·데이터 이관 | Classic ASP, MSSQL, External APIs |
 | [Credit Island](Credit-Island/README.md) | 2인 팀 · 웹 개발 | Gamification, MVP, Vanilla JavaScript |
 | [Anbu — 안부](Anbu/README.md) | 개인 프로젝트 · 개발 중 | AI 기반 기억 회상, 데이터 전처리, RAG 설계 |
