@@ -8,7 +8,7 @@ source_path: projects/contract-management/README.md
 
 # 전사 계약관리 시스템
 
-**역할:** 시스템 설계 및 개발 · 2026.07부터  
+**역할:** 시스템 설계 및 개발 총괄 · 2026.07부터  
 **기술:** React · Java · Spring Boot · MariaDB · Flyway · Docker · Nginx
 
 ## Project overview

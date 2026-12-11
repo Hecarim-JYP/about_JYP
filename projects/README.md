@@ -12,8 +12,8 @@ source_path: projects/README.md
 
 | 프로젝트 | 역할 | 주요 역량 |
 |---|---|---|
-| [통합 시험관리 시스템](lab-management/README.md) | 단독 설계·개발 | System Integration, Workflow, Migration |
-| [전사 계약관리 시스템](contract-management/README.md) | 설계·개발 | Concurrency Control, Data Integrity, Lifecycle |
+| [통합 시험관리 시스템](lab-management/README.md) | 시스템 설계 및 개발 총괄 | System Integration, Workflow, Migration |
+| [전사 계약관리 시스템](contract-management/README.md) | 시스템 설계 및 개발 총괄 | Concurrency Control, Data Integrity, Lifecycle |
 | [DEMIS](DEMIS/README.md) | 신체검사 업무 기능 개발 | Java, Spring, Oracle |
 | [CRM](CRM/README.md) | 신규 기능·운영·데이터 이관 | Classic ASP, MSSQL, External APIs |
 | [Credit Island](Credit-Island/README.md) | 2인 팀 · 웹 개발 | Gamification, MVP, Vanilla JavaScript |

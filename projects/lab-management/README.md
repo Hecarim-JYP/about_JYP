@@ -8,7 +8,7 @@ source_path: projects/lab-management/README.md
 
 # 통합 시험관리 시스템
 
-**역할:** 단독 설계 및 개발 · 2026.01부터  
+**역할:** 시스템 설계 및 개발 총괄 · 2026.01부터  
 **기술:** React · Node.js · Express · MariaDB · Docker · Nginx
 
 ## Project overview
