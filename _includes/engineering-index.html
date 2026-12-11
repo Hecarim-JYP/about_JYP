@@ -5,7 +5,7 @@
     <p class="notes-eyebrow">JIN YOUNG PARK · ENGINEERING JOURNAL</p>
     <h1>Engineering Notes<span class="notes-period">.</span></h1>
     <p class="notes-lead">어떤 기술을 사용했는지보다, 왜 그 기술을 선택했는지에 대한 기록입니다.</p>
-    <p class="notes-description">실제 시스템을 설계하고 운영하며 마주한 문제, 검토한 대안, 검증 과정과 그 안에서 배운 점을 정리합니다. 처음의 판단이 틀렸을 때 무엇을 바꾸었는지, 무엇을 선택하지 않았는지도 함께 남깁니다.</p>
+    <p class="notes-description">소프트웨어 설계와 개발 경험을 바탕으로 문제의 본질, 기술적 대안, 검증 방법을 살펴봅니다. 기술을 선택하는 이유와 선택하지 않는 이유를 함께 기록합니다.</p>
   </header>
   <section id="note-archive" aria-labelledby="archive-title">
     <div class="notes-section-heading"><h2 id="archive-title">Architecture &amp; engineering</h2><span class="notes-count">{{ site.data.engineering.notes.size }} records</span></div>
@@ -27,7 +27,7 @@
         {% if article %}
           <article class="note-card{% if forloop.first %} note-card-featured{% endif %}" data-category="{{ note.category }}" data-search="{{ note.id | escape }} {{ article.title | escape }} {{ category.label | escape }} {{ note.question | escape }} {{ note.summary | escape }} {{ note.tags | join: ' ' | escape }}">
             <a class="note-card-link" href="{{ article.url | relative_url }}">
-              <div class="note-meta"><span>ADR-{{ note.id }}</span><span>{{ category.label }}</span>{% if forloop.first %}<span class="note-feature-label">추천 기록</span>{% endif %}</div>
+              <div class="note-meta"><span>Note {{ note.id }}</span><span>{{ category.label }}</span>{% if forloop.first %}<span class="note-feature-label">추천 기록</span>{% endif %}</div>
               <h3>{{ note.title | escape }}</h3>
               <p class="note-question">{{ note.question | escape }}</p>
               <p class="note-summary">{{ note.summary | escape }}</p>
@@ -47,5 +47,5 @@
     {% assign labels = "동시 수정과 정합성|외부 연계와 캐시|검증과 공통 규칙|업무 모델과 후속 작업" | split: "|" %}
     {% for track in paths %}<div class="reading-path"><h3>{{ labels[forloop.index0] }}</h3><div>{% assign ids = track | split: "," %}{% for id in ids %}{% assign item = site.data.engineering.notes | where: "id", id | first %}{% assign target = site.pages | where: "path", item.path | first %}{% if target %}<a href="{{ target.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> → </span>{% endunless %}{% endif %}{% endfor %}</div></div>{% endfor %}
   </section>
-  <div class="notes-end"><span>설계의 판단과 검증은 각 기록의 시점을 기준으로 설명합니다.</span><a href="https://github.com/Hecarim-JYP/about_JYP/tree/main/engineering">GitHub Markdown ↗</a></div>
+  <div class="notes-end"><span>개념 모델과 가상의 예제는 특정 시스템의 구현이나 실측 결과를 의미하지 않습니다.</span><a href="https://github.com/Hecarim-JYP/about_JYP/tree/main/engineering">GitHub Markdown ↗</a></div>
 </main>

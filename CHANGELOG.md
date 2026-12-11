@@ -13,7 +13,7 @@ title: "Changelog"
 
 ## 2026-12 · Site polish
 - 프로젝트 탐색, 원본 Markdown 바로가기 및 반응형 웹 레이아웃 개선
-- LTMS·CLPM Case Study 심화, 명시적 Pages 경로 및 테마 전환 추가
+- 업무 프로젝트 Case Study 심화, 명시적 Pages 경로 및 테마 전환 추가
 - Pages 활성화와 링크 검증 절차 정비
 
 ## 2026-12 · Portfolio design v2
@@ -34,8 +34,8 @@ title: "Changelog"
 
 ## 2026-12 · Evidence-based ADR expansion
 - 기존 ADR 10개 심화 및 6개 신규 작성
-- LTMS와 CLPM의 동시성 정책 비교, 대안 기각 및 보류 설계의 상태 구분
-- 검증 범위와 한계 명시, 프로젝트와 ADR 상호 연결
+- 동시성 제어의 설계 대안 및 Trade-off 정리
+- 검증 범위와 한계 명시
 
 ## 2026-12 · Resume content refinement
 - 경력 항목의 별도 상세 페이지 링크 제거, 담당 업무 중심 요약
@@ -63,9 +63,13 @@ title: "Changelog"
 ## 2026-12 · Engineering Notes archive
 - 이력서에서 독립적인 기술 기록 아카이브로 연결, GitHub 프로젝트 원본 유지
 - ADR 16개를 주제별로 분류하고 검색·필터·읽는 순서·관련 글·본문 목차 추가
-- 기존 ADR 본문과 문서 링크 유지, 설계 보류 상태 명시
+- 기술 기록과 문서 링크 구성
 
 ## 2026-12 · Typography refinement
 - Pretendard Variable 및 JetBrains Mono 적용, 공통 타이포그래피 토큰 정비
 - 본문 16px, 굵기 400·500·600·700 체계, 제목 자간과 행간 개선
 - 코드와 기술 칩의 폰트 분리, CDN 실패 시 폴백 및 인쇄 시 폰트 로딩 대기
+
+## 2026-12 · Portfolio content refinement
+- 프로젝트별 역할과 주요 기술 역량 중심으로 구성 정비
+- Engineering Notes의 주제별 기술 고찰, 개념 예제와 검증 관점 개선

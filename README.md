@@ -47,7 +47,7 @@ _Last updated · 2026.12.10_
 **IT전략팀 · Software Engineer**
 
 - 제조업 업무 시스템의 요구사항 분석, 개발 및 운영
-- LTMS·CLPM 구축 프로젝트의 시스템 설계 및 Full-Stack 개발
+- 시험관리·계약관리 시스템의 아키텍처 설계 및 Full-Stack 개발
 - ERP·그룹웨어 연계 및 기존 업무 프로세스 개선
 
 **Skill Keywords** — `React` `Node.js` `Java` `Spring Boot` `MariaDB` `Docker`
@@ -78,26 +78,26 @@ _Last updated · 2026.12.10_
 
 ## Projects
 
-### LTMS — 통합 시험관리 시스템
+### 통합 시험관리 시스템
 
 2026.01 – 현재
 
 **코스메카코리아 · 단독 설계 및 개발**
 
-- 시험 의뢰부터 결과 관리, 전자결재, 성적서 발행까지 5개 시험 업무 영역 통합
-- 외부 시스템 연계 Gateway 및 Application-Level Join, Cache 기반 조회 구조 설계
-- 공통 결재·보고서 출력 구조 구축, 기존 데이터 이관 및 동시 수정에 따른 데이터 유실 방지
-- **성과:** 주요 시험성적서 결재 소요시간 중앙값 1시간 미만
+- 분산된 시험 업무의 통합 관리 및 업무 프로세스 전산화
+- Integration Gateway, Application-Level Join 및 캐시를 활용한 시스템 연계와 조회 구조 개선
+- 공통 Workflow 및 문서 출력 기능 구축, Legacy 데이터 이관 및 동시성 제어
 
-### CLPM — 전사 계약관리 시스템
+### 전사 계약관리 시스템
 
 2026.07 – 현재
 
 **코스메카코리아 · 시스템 설계 및 개발**
 
-- 계약 검토 요청, 담당자 배정, 승인, 체결 및 보관을 연결하는 업무 시스템 구축
-- ERP 기준정보 및 그룹웨어 결재 연계
-- 동시성 제어, 필드 단위 충돌 복구 및 접근 권한 설계로 데이터 정합성과 협업 환경 개선
+- 계약 생명주기 관리를 위한 업무 시스템 설계 및 구현
+- 기존 엔터프라이즈 시스템 연계 및 업무 프로세스 통합
+- Optimistic Locking, Conditional Update 및 사용자 입력 보존을 고려한 충돌 복구 기능 구현
+- 데이터 접근 제어 및 감사 이력을 고려한 애플리케이션 설계
 
 ### DEMIS — 국방의료정보체계 성능개선
 
@@ -117,9 +117,9 @@ _Last updated · 2026.12.10_
 - Excel 기반 고객 데이터 이관 및 상용 CRM 기능 개선
 - YouTube API 기반 미용 콘텐츠 서비스와 사용자 만족도 설문 기능 개발
 
-**기술 자료** — 프로젝트의 상세 설계와 구현 경험, 기술적 의사결정에 대한 고찰을 기록하고 있습니다.
+**기술 자료** — 프로젝트 수행 경험과 소프트웨어 엔지니어링에 대한 기술적 고찰을 기록하고 있습니다.
 
-- [**GitHub Portfolio**](https://github.com/Hecarim-JYP/about_JYP/tree/main/projects) — 프로젝트 상세 사례 및 Architecture
+- [**GitHub Portfolio**](https://github.com/Hecarim-JYP/about_JYP/tree/main/projects) — 프로젝트별 역할과 주요 기술 역량
 - [**Engineering Notes**](https://hecarim-jyp.github.io/about_JYP/engineering/) — 설계 판단과 문제 해결 경험
 
 ## Skills

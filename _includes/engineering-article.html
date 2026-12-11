@@ -1,7 +1,7 @@
 {% assign note = site.data.engineering.notes | where: "path", page.path | first %}
 {% assign category = site.data.engineering.categories | where: "id", note.category | first %}
 <div class="document-shell article-shell">
-  <div class="notes-breadcrumb"><a href="{{ '/' | relative_url }}">Resume</a><span aria-hidden="true">/</span><a href="{{ '/engineering/' | relative_url }}">Engineering Notes</a><span aria-hidden="true">/</span><span>{% if note %}ADR-{{ note.id }}{% else %}Article{% endif %}</span></div>
+  <div class="notes-breadcrumb"><a href="{{ '/' | relative_url }}">Resume</a><span aria-hidden="true">/</span><a href="{{ '/engineering/' | relative_url }}">Engineering Notes</a><span aria-hidden="true">/</span><span>{% if note %}Note {{ note.id }}{% else %}Article{% endif %}</span></div>
   <main id="content" class="document note-document">
     {% if note %}<div class="article-kicker"><span>{{ category.label }}</span><span class="note-tags">{% for tag in note.tags %}<span>{{ tag | escape }}</span>{% endfor %}</span></div>{% endif %}
     {{ content }}
@@ -10,7 +10,7 @@
       <h2 id="related-title">함께 읽으면 좋은 기록</h2>
       <div class="related-grid">
         {% for id in note.related %}{% assign item = site.data.engineering.notes | where: "id", id | first %}{% assign target = site.pages | where: "path", item.path | first %}{% if target %}
-          <a href="{{ target.url | relative_url }}"><span>ADR-{{ item.id }}</span><strong>{{ item.title | escape }}</strong><span>{{ item.question | escape }}</span></a>
+          <a href="{{ target.url | relative_url }}"><span>Note {{ item.id }}</span><strong>{{ item.title | escape }}</strong><span>{{ item.question | escape }}</span></a>
         {% endif %}{% endfor %}
       </div>
     </section>
