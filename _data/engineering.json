@@ -32,7 +32,7 @@
       "category": "database",
       "title": "Transaction Isolation & Lock Ordering",
       "question": "잠금을 걸었는데도 왜 이전 상태를 읽을 수 있는가?",
-      "summary": "격리 수준, Snapshot Read, Locking Read와 잠금 순서에 관한 기술적 고찰.",
+      "summary": "REPEATABLE READ에서 잠금 뒤의 조회가 옛 스냅샷을 돌려준 문제와, 잠글 대상·격리 수준·잠금 순서를 정한 과정.",
       "tags": [
         "Isolation",
         "Deadlock"
@@ -49,7 +49,7 @@
       "category": "database",
       "title": "Conflict Resolution",
       "question": "충돌을 감지하는 것만으로 사용자의 입력을 보호할 수 있을까?",
-      "summary": "가상의 문서 편집에서 Three-way Merge와 입력 보존의 설계 원리를 살펴본다.",
+      "summary": "충돌을 감지한 뒤의 화면 동작을 두 시스템에서 다르게 결정한 이유와, 입력을 보존하는 합치기 규칙.",
       "tags": [
         "Conflict UX",
         "Three-way merge"
@@ -65,7 +65,7 @@
       "category": "quality",
       "title": "Test Effectiveness",
       "question": "테스트가 통과했다는 사실은 무엇을 증명하는가?",
-      "summary": "Mock, 트랜잭션 경계, 브라우저 실동작 및 결함 주입을 구분하는 검증 원칙.",
+      "summary": "통과하지만 아무것도 검사하지 않던 테스트들을 결함 주입으로 찾아낸 사례와, 그 뒤에 세운 검증 규칙.",
       "tags": [
         "Fault injection",
         "Regression test"
@@ -81,7 +81,7 @@
       "category": "architecture",
       "title": "Cache Policy",
       "question": "성능을 위해 데이터의 신선도를 어디까지 양보할 수 있는가?",
-      "summary": "캐시 도입 여부를 데이터 의미, 허용 지연 및 측정 가능한 병목으로 판단한다.",
+      "summary": "캐시를 넣은 곳과 넣지 않기로 한 곳의 판단 근거, 그리고 캐시가 원본과 어긋났던 사례들.",
       "tags": [
         "TTL",
         "Cache invalidation"
@@ -97,7 +97,7 @@
       "category": "integration",
       "title": "Application-Level Join",
       "question": "서로 다른 데이터 원본의 정보를 어떻게 효율적으로 결합할 것인가?",
-      "summary": "Batch Fetch, TTL Cache, 요청 중복 제거의 Trade-off와 실패 의미를 비교한다.",
+      "summary": "DB가 달라 조인할 수 없는 참조 정보를 식별자 단위 캐시와 배치 조회로 결합하고, 외부 장애를 부분 응답으로 격리한 설계.",
       "tags": [
         "Caching",
         "Batch Fetch"
@@ -113,7 +113,7 @@
       "category": "integration",
       "title": "External HTTP Contract",
       "question": "Mock이 통과한 HTTP 요청은 실제 연동에서도 동작할까?",
-      "summary": "HTTP 의미뿐 아니라 실제 전송 계약을 검증하기 위한 일반적인 접근.",
+      "summary": "같은 요청이 HTTP 클라이언트 구현에 따라 다르게 전송되어 연동이 실패한 두 사례와, 실제 소켓으로 검증하게 된 이유.",
       "tags": [
         "HTTP",
         "Contract test"
@@ -129,7 +129,7 @@
       "category": "database",
       "title": "Optimistic Locking",
       "question": "두 트랜잭션이 모두 커밋되었는데 왜 변경이 사라지는가?",
-      "summary": "편집 스냅샷과 저장 시점의 일관성을 보호하는 낙관적 잠금의 원리.",
+      "summary": "정상 커밋된 두 저장이 서로를 덮어쓰던 문제를 버전 검사 한 문장으로 막기까지의 결정과 검증.",
       "tags": [
         "Lost Update",
         "Versioning"
@@ -145,7 +145,7 @@
       "category": "database",
       "title": "Conditional Update",
       "question": "조회 시점의 조건이 저장 시점에도 유효한가?",
-      "summary": "상태 조건을 원자적 쓰기에 포함하는 이유와 복합 불변조건의 한계.",
+      "summary": "상태 조건을 쓰기 문장에 넣어 경쟁을 막은 경험과, 0행의 의미를 잘못 읽어 생긴 결함들.",
       "tags": [
         "TOCTOU",
         "Atomic update"
@@ -161,10 +161,10 @@
       "category": "architecture",
       "title": "Multi-Tenancy",
       "question": "계층을 분리하는 것만으로 데이터 격리가 보장되는가?",
-      "summary": "공유 데이터 모델에서 데이터 소유권과 접근 범위를 구분하는 설계 원칙.",
+      "summary": "요청이 보낸 조직 식별자를 검증하는 대신 인증된 값으로 덮어쓰고, 조회·조인·쓰기 경로마다 경계 조건을 다시 세운 과정.",
       "tags": [
         "Data isolation",
-        "Domain boundary"
+        "Tenant scope"
       ],
       "related": [
         "006",
@@ -177,10 +177,10 @@
       "category": "architecture",
       "title": "Access Control",
       "question": "역할만으로 모든 접근 제어 요구를 설명할 수 있을까?",
-      "summary": "권한 모델에서 행위와 데이터 범위를 구분하는 일반적인 설계 질문.",
+      "summary": "서로 충돌하던 열람 요구를 역할, 범위, 건별 부여의 세 층으로 나누어 풀고, 화면과 서버의 판정이 어긋나지 않게 한 과정.",
       "tags": [
         "RBAC",
-        "ABAC"
+        "Data scope"
       ],
       "related": [
         "001",
@@ -193,10 +193,10 @@
       "category": "architecture",
       "title": "Reusable Workflow",
       "question": "공통 Workflow는 업무의 의미까지 보존하는가?",
-      "summary": "상태 전이와 도메인 규칙을 분리하는 공통 Workflow 설계의 한계.",
+      "summary": "여러 문서 유형이 함께 쓰는 승인 엔진을 만들면서 엔진에 둔 것과 문서 유형에 남긴 것, 그리고 그 경계에서 생긴 문제들.",
       "tags": [
         "Workflow",
-        "Domain modeling"
+        "State machine"
       ],
       "related": [
         "013",
@@ -209,7 +209,7 @@
       "category": "architecture",
       "title": "Single Source of Truth",
       "question": "중복 구현을 줄이는 것과 정본을 만드는 것은 같은가?",
-      "summary": "상태, 표현 및 공통 규칙에서 Single Source of Truth를 정의하는 방법.",
+      "summary": "코드를 합쳐 줄 수를 줄인 일과 정본을 정한 일을 구분하고, 정본을 하나로 만들 수 없을 때 테스트로 일치를 강제한 사례들.",
       "tags": [
         "SSOT",
         "Refactoring"
@@ -225,7 +225,7 @@
       "category": "database",
       "title": "Data Migration",
       "question": "행 수가 일치하면 이관이 성공한 것인가?",
-      "summary": "원본 의미의 보존, 추적성 및 재처리 범위를 고려한 Migration 설계.",
+      "summary": "레거시 데이터를 새 스키마로 옮기면서 재실행 범위, 값의 의미, 식별자 체계에서 생긴 문제와 그 뒤에 세운 원칙.",
       "tags": [
         "Migration",
         "Data integrity"
@@ -241,7 +241,7 @@
       "category": "operations",
       "title": "Container Deployment",
       "question": "프로세스가 정상 기동하면 배포가 완료된 것인가?",
-      "summary": "배포 산출물의 재현성과 사용자 경로 검증에 관한 원칙.",
+      "summary": "컨테이너는 떠 있는데 서비스는 틀렸던 사례들과, 배포 성공을 스모크 검증·태그·잠금으로 다시 정의한 과정.",
       "tags": [
         "Docker",
         "Smoke test"
@@ -257,9 +257,9 @@
       "category": "integration",
       "title": "Integration Gateway",
       "question": "외부 시스템의 변화와 장애를 어디에서 흡수할 것인가?",
-      "summary": "도메인 로직과 연계 책임을 분리할 때의 비용과 장애 대응 원칙.",
+      "summary": "별도 게이트웨이 프로세스를 없애고 단일 호출 경계와 응답 계약표로 외부 시스템의 변화와 장애를 흡수한 과정.",
       "tags": [
-        "Gateway",
+        "Contract table",
         "Fault isolation"
       ],
       "related": [
@@ -273,9 +273,9 @@
       "category": "architecture",
       "title": "Report Generation",
       "question": "사용자 요청과 비동기 후속 작업의 경계는 어디에 두어야 할까?",
-      "summary": "가상의 문서 생성 서비스에서 동기·비동기 처리 방식을 비교하고 재시도와 중복 처리의 고려 사항을 살펴본다.",
+      "summary": "승인 뒤의 보고서 생성이 화면에 묶여 끊기던 문제와, 후속 작업을 트랜잭션 안에서 기록하고 워커가 끝내도록 다시 설계한 과정.",
       "tags": [
-        "Async workflow",
+        "Transactional Outbox",
         "Idempotency"
       ],
       "related": [

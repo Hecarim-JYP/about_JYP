@@ -16,7 +16,7 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 
 ### Publication review
 
-프로젝트는 역할, 일반적인 기술 스택과 공개 가능한 수행 내용 중심으로 작성한다. 비공개 프로젝트 명칭, 내부 코드, 상세 보안 정책, 운영 지표, 업무 데이터, 고객 정보, 장애 이력, 미공개 계획 및 내부 화면은 회사의 명시적 승인 없이 공개하지 않는다. 기술 글에는 독립적인 문제 정의와 일반화된 대안을 사용하며 회사별 구현과 연결하지 않는다. 개념 예제와 실제 검증 결과를 구분하고, 문서 본문 외에도 메타데이터·경로·링크·커밋 메시지의 공개 범위를 점검한다. 기존 이미지와 과거 자료는 GitHub 원본 보존을 위해 유지하였으나 Pages 빌드에서 제외한다. 공개 저장소에 이미 존재하는 자료는 여전히 공개될 수 있으므로 필요 시 별도 검토한다.
+프로젝트는 역할, 일반적인 기술 스택과 공개 가능한 수행 내용 중심으로 작성한다. 비공개 프로젝트 명칭, 내부 코드, 상세 보안 정책, 운영 지표, 업무 데이터, 고객 정보, 미공개 계획 및 내부 화면은 회사의 명시적 승인 없이 공개하지 않는다. 기술 글은 실제 개발 경험을 근거로 쓰되 시스템과 업무를 특정할 수 없도록 일반화하고, 공개 수준은 Engineering Notes 절의 기준을 따른다. 문서 본문 외에도 메타데이터·경로·링크·커밋 메시지의 공개 범위를 점검한다. 기존 이미지와 과거 자료는 GitHub 원본 보존을 위해 유지하였으나 Pages 빌드에서 제외한다. 공개 저장소에 이미 존재하는 자료는 여전히 공개될 수 있으므로 필요 시 별도 검토한다.
 
 ### Verification
 
@@ -34,7 +34,17 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 본문은 좌우 대칭 여백을 사용해 뷰포트 중앙에 배치한다. 1280px 이상에서는 우측 여백에 고정 목차와 홈·테마·인쇄·GitHub 도구를 표시하고, 그 미만에서는 접이식 우측 하단 메뉴로 전환한다. CSS와 JS의 반응형 기준을 함께 유지한다.
 
 ## Engineering Notes
-`engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. 제목·요약·질문·관련 글은 GitHub용 Markdown과 웹 카드용 메타데이터에 각각 존재하므로 `scripts/check_engineering.py`로 일치 여부를 검사한다. `question`은 본문 첫 문단과 같은 의문문으로 작성한다. 목록의 카드 순서는 `notes` 배열 순서를 따르고, `featured: true`인 글 하나가 맨 앞의 강조 카드로 표시된다. 읽는 순서는 `reading_paths`에서 관리하며 `engineering/README.md`의 Recommended reading과 같은 순서를 유지한다. 본문 마지막의 관련 글 링크 줄은 GitHub 열람용이며, 웹에서는 같은 내용의 카드가 표시되므로 CSS로 숨긴다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다. 설명용 모델과 가상 사례는 실제 구현 또는 검증 완료를 의미하지 않으며, 회사별 설계 상태를 기재하지 않는다.
+`engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. 제목·요약·질문·관련 글은 GitHub용 Markdown과 웹 카드용 메타데이터에 각각 존재하므로 `scripts/check_engineering.py`로 일치 여부를 검사한다. `question`은 본문 첫 문단과 같은 의문문으로 작성한다. 목록의 카드 순서는 `notes` 배열 순서를 따르고, `featured: true`인 글 하나가 맨 앞의 강조 카드로 표시된다. 읽는 순서는 `reading_paths`에서 관리하며 `engineering/README.md`의 Recommended reading과 같은 순서를 유지한다. 본문 마지막의 관련 글 링크 줄은 GitHub 열람용이며, 웹에서는 같은 내용의 카드가 표시되므로 CSS로 숨긴다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다.
+
+글은 실제 개발 기록을 근거로 `상황 → 문제의 본질 → 검토한 대안 → 결정과 이유 → 검증 → 결과와 남은 한계 → 기술 노트` 순서로 쓴다. 기록에 없는 고민이나 성과는 쓰지 않고, 설계만 한 것과 구현한 것을 구분해 적는다. 공개 수준은 다음 기준을 따른다.
+
+- 문제의 원리, 검토한 대안, 선택 이유는 일반 용어로 서술한다.
+- 재현·테스트 환경에서 얻은 수치는 쓸 수 있다.
+- 운영에서 발생한 문제는 건수·일시·대상을 빼고 정성적으로만 쓴다.
+- 시스템명, 업무 용어, 티켓·문서 번호, 테이블·클래스·파일명, 외부 업체와 제품명은 쓰지 않는다.
+- 보안 통제는 원칙만 쓰고 취약했던 경로는 쓰지 않는다.
+- 코드 예시는 일반화한 이름으로 다시 작성한다.
+- 공개 전에 금지어 검사를 로컬에서 수행한다. 금지어 목록은 그 자체가 내부 정보이므로 이 저장소에 두지 않는다.
 
 ## Typography
 일반 텍스트는 Pretendard Variable(v1.3.9, jsDelivr dynamic subset), 실제 코드에는 JetBrains Mono(Google Fonts)를 사용한다. `assets/css/site.css`의 `--font-sans`, `--font-mono` 및 공통 타입 토큰을 정본으로 삼고 Engineering Notes에서도 재사용한다. 기술 칩은 인라인 코드로 작성하지만 UI 텍스트 폰트를 적용한다. 외부 CDN이 차단될 경우 시스템 폰트로 표시한다. PDF 출력은 폰트 로딩 완료 또는 최대 1.5초 대기 후 브라우저 인쇄를 호출한다. 폰트 파일은 저장소에 별도로 포함하지 않는다.
