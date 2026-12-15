@@ -52,7 +52,8 @@
       "summary": "충돌을 감지한 뒤의 화면 동작을 두 시스템에서 다르게 결정한 이유와, 입력을 보존하는 합치기 규칙.",
       "tags": [
         "Conflict UX",
-        "Three-way merge"
+        "Three-way merge",
+        "SSE"
       ],
       "related": [
         "004",
