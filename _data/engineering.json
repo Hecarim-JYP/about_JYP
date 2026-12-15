@@ -49,7 +49,7 @@
       "category": "database",
       "title": "Conflict Resolution",
       "question": "충돌을 감지하는 것만으로 사용자의 입력을 보호할 수 있을까?",
-      "summary": "충돌을 감지한 뒤의 화면 동작을 두 시스템에서 다르게 결정한 이유와, 입력을 보존하는 합치기 규칙.",
+      "summary": "같은 문서를 동시에 여는 빈도가 다른 두 상황에서, 충돌을 알리는 시점과 그 뒤의 화면 동작을 다르게 결정한 이유.",
       "tags": [
         "Conflict UX",
         "Three-way merge",

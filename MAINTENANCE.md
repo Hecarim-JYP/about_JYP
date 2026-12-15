@@ -36,7 +36,7 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 ## Engineering Notes
 `engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. 제목·요약·질문·관련 글은 GitHub용 Markdown과 웹 카드용 메타데이터에 각각 존재하므로 `scripts/check_engineering.py`로 일치 여부를 검사한다. `question`은 본문 첫 문단과 같은 의문문으로 작성한다. 목록의 카드 순서는 `notes` 배열 순서를 따르고, `featured: true`인 글 하나가 맨 앞의 강조 카드로 표시된다. 읽는 순서는 `reading_paths`에서 관리하며 `engineering/README.md`의 Recommended reading과 같은 순서를 유지한다. 본문 마지막의 관련 글 링크 줄은 GitHub 열람용이며, 웹에서는 같은 내용의 카드가 표시되므로 CSS로 숨긴다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다.
 
-글은 실제 개발 기록을 근거로 `상황 → 문제의 본질 → 검토한 대안 → 결정과 이유 → 검증 → 결과와 남은 한계 → 기술 노트` 순서로 쓴다. 기록에 없는 고민이나 성과는 쓰지 않고, 설계만 한 것과 구현한 것을 구분해 적는다. 공개 수준은 다음 기준을 따른다.
+글은 실제 개발 기록을 근거로 `상황 → 문제의 본질 → 검토한 대안 → 결정과 이유 → 검증 → 결과와 남은 한계 → 기술 노트` 순서로 쓴다. 기록에 없는 고민이나 성과는 쓰지 않고, 설계만 한 것과 구현한 것을 구분해 적는다. 상황이 다른 사례를 한 글에서 비교할 때는 섹션 순서를 그대로 두고, 섹션 안에서 `### 케이스 N` 소제목으로 나눈다. 공개 수준은 다음 기준을 따른다.
 
 - 문제의 원리, 검토한 대안, 선택 이유는 일반 용어로 서술한다.
 - 재현·테스트 환경에서 얻은 수치는 쓸 수 있다.
