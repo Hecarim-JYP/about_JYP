@@ -21,6 +21,7 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 ### Verification
 
 - `python3 scripts/check_links.py` 로 Markdown 상대 링크와 permalink 중복을 확인한다.
+- `python3 scripts/check_engineering.py` 로 Engineering Notes의 Markdown과 `_data/engineering.json`, `engineering/README.md`가 일치하는지 확인한다.
 - 최초 Pages 빌드 이후 홈, 프로젝트, ADR, 모바일 화면 및 테마 전환을 실제 브라우저에서 검증한다.
 - Mermaid CDN이 차단되면 다이어그램 원문을 그대로 읽을 수 있다.
 - LinkedIn 추천 콘텐츠에는 배포가 확인된 웹 URL과 GitHub 저장소 URL을 각각 등록한다.
@@ -33,7 +34,7 @@ README, projects, career, engineering, activities의 Markdown이 공통 원본�
 본문은 좌우 대칭 여백을 사용해 뷰포트 중앙에 배치한다. 1280px 이상에서는 우측 여백에 고정 목차와 홈·테마·인쇄·GitHub 도구를 표시하고, 그 미만에서는 접이식 우측 하단 메뉴로 전환한다. CSS와 JS의 반응형 기준을 함께 유지한다.
 
 ## Engineering Notes
-`engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다. 설명용 모델과 가상 사례는 실제 구현 또는 검증 완료를 의미하지 않으며, 회사별 설계 상태를 기재하지 않는다.
+`engineering/`의 Markdown이 기술 기록 원문이다. `_data/engineering.json`은 카드 제목, 질문, 요약, 카테고리 및 관련 글 경로를 관리하는 탐색용 메타데이터다. 신규 글을 추가할 때 Markdown 파일과 메타데이터, `engineering/README.md`의 GitHub 목록을 함께 갱신한다. 제목·요약·질문·관련 글은 GitHub용 Markdown과 웹 카드용 메타데이터에 각각 존재하므로 `scripts/check_engineering.py`로 일치 여부를 검사한다. `question`은 본문 첫 문단과 같은 의문문으로 작성한다. 목록의 카드 순서는 `notes` 배열 순서를 따르고, `featured: true`인 글 하나가 맨 앞의 강조 카드로 표시된다. 읽는 순서는 `reading_paths`에서 관리하며 `engineering/README.md`의 Recommended reading과 같은 순서를 유지한다. 본문 마지막의 관련 글 링크 줄은 GitHub 열람용이며, 웹에서는 같은 내용의 카드가 표시되므로 CSS로 숨긴다. `_includes/engineering-index.html`과 `_includes/engineering-article.html`에서 웹 탐색과 본문 읽기 경험을 분리한다. 검색은 브라우저에서만 작동하며 JavaScript가 없어도 전체 글 링크가 제공된다. 설명용 모델과 가상 사례는 실제 구현 또는 검증 완료를 의미하지 않으며, 회사별 설계 상태를 기재하지 않는다.
 
 ## Typography
 일반 텍스트는 Pretendard Variable(v1.3.9, jsDelivr dynamic subset), 실제 코드에는 JetBrains Mono(Google Fonts)를 사용한다. `assets/css/site.css`의 `--font-sans`, `--font-mono` 및 공통 타입 토큰을 정본으로 삼고 Engineering Notes에서도 재사용한다. 기술 칩은 인라인 코드로 작성하지만 UI 텍스트 폰트를 적용한다. 외부 CDN이 차단될 경우 시스템 폰트로 표시한다. PDF 출력은 폰트 로딩 완료 또는 최대 1.5초 대기 후 브라우저 인쇄를 호출한다. 폰트 파일은 저장소에 별도로 포함하지 않는다.

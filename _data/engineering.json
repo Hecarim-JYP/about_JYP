@@ -42,7 +42,7 @@
         "012"
       ],
       "path": "engineering/ADR-011.md",
-      "state": null
+      "featured": true
     },
     {
       "id": "010",
@@ -58,8 +58,7 @@
         "004",
         "011"
       ],
-      "path": "engineering/ADR-010.md",
-      "state": null
+      "path": "engineering/ADR-010.md"
     },
     {
       "id": "012",
@@ -75,8 +74,7 @@
         "011",
         "016"
       ],
-      "path": "engineering/ADR-012.md",
-      "state": null
+      "path": "engineering/ADR-012.md"
     },
     {
       "id": "014",
@@ -85,15 +83,14 @@
       "question": "성능을 위해 데이터의 신선도를 어디까지 양보할 수 있는가?",
       "summary": "캐시 도입 여부를 데이터 의미, 허용 지연 및 측정 가능한 병목으로 판단한다.",
       "tags": [
-        "Consistency",
-        "Trade-off"
+        "TTL",
+        "Cache invalidation"
       ],
       "related": [
         "003",
         "012"
       ],
-      "path": "engineering/ADR-014.md",
-      "state": null
+      "path": "engineering/ADR-014.md"
     },
     {
       "id": "003",
@@ -109,8 +106,7 @@
         "002",
         "014"
       ],
-      "path": "engineering/ADR-003.md",
-      "state": null
+      "path": "engineering/ADR-003.md"
     },
     {
       "id": "016",
@@ -126,14 +122,13 @@
         "002",
         "012"
       ],
-      "path": "engineering/ADR-016.md",
-      "state": null
+      "path": "engineering/ADR-016.md"
     },
     {
       "id": "004",
       "category": "database",
       "title": "Optimistic Locking",
-      "question": "정상적으로 커밋된 트랜잭션도 데이터를 유실할 수 있다.",
+      "question": "두 트랜잭션이 모두 커밋되었는데 왜 변경이 사라지는가?",
       "summary": "편집 스냅샷과 저장 시점의 일관성을 보호하는 낙관적 잠금의 원리.",
       "tags": [
         "Lost Update",
@@ -143,8 +138,7 @@
         "010",
         "011"
       ],
-      "path": "engineering/ADR-004.md",
-      "state": null
+      "path": "engineering/ADR-004.md"
     },
     {
       "id": "005",
@@ -160,8 +154,7 @@
         "004",
         "011"
       ],
-      "path": "engineering/ADR-005.md",
-      "state": null
+      "path": "engineering/ADR-005.md"
     },
     {
       "id": "001",
@@ -177,8 +170,7 @@
         "006",
         "011"
       ],
-      "path": "engineering/ADR-001.md",
-      "state": null
+      "path": "engineering/ADR-001.md"
     },
     {
       "id": "006",
@@ -187,15 +179,14 @@
       "question": "역할만으로 모든 접근 제어 요구를 설명할 수 있을까?",
       "summary": "권한 모델에서 행위와 데이터 범위를 구분하는 일반적인 설계 질문.",
       "tags": [
-        "Access Control",
-        "RBAC"
+        "RBAC",
+        "ABAC"
       ],
       "related": [
         "001",
         "012"
       ],
-      "path": "engineering/ADR-006.md",
-      "state": null
+      "path": "engineering/ADR-006.md"
     },
     {
       "id": "007",
@@ -211,8 +202,7 @@
         "013",
         "015"
       ],
-      "path": "engineering/ADR-007.md",
-      "state": null
+      "path": "engineering/ADR-007.md"
     },
     {
       "id": "013",
@@ -228,14 +218,13 @@
         "007",
         "009"
       ],
-      "path": "engineering/ADR-013.md",
-      "state": null
+      "path": "engineering/ADR-013.md"
     },
     {
       "id": "009",
       "category": "database",
       "title": "Data Migration",
-      "question": "데이터 이관은 다시 실행해도 안전해야 한다.",
+      "question": "행 수가 일치하면 이관이 성공한 것인가?",
       "summary": "원본 의미의 보존, 추적성 및 재처리 범위를 고려한 Migration 설계.",
       "tags": [
         "Migration",
@@ -245,8 +234,7 @@
         "008",
         "013"
       ],
-      "path": "engineering/ADR-009.md",
-      "state": null
+      "path": "engineering/ADR-009.md"
     },
     {
       "id": "008",
@@ -262,8 +250,7 @@
         "009",
         "012"
       ],
-      "path": "engineering/ADR-008.md",
-      "state": null
+      "path": "engineering/ADR-008.md"
     },
     {
       "id": "002",
@@ -279,15 +266,14 @@
         "003",
         "016"
       ],
-      "path": "engineering/ADR-002.md",
-      "state": null
+      "path": "engineering/ADR-002.md"
     },
     {
       "id": "015",
       "category": "architecture",
       "title": "Report Generation",
       "question": "사용자 요청과 비동기 후속 작업의 경계는 어디에 두어야 할까?",
-      "summary": "가상의 문서 생성 서비스에서 비동기 작업, 재시도 및 멱등성의 설계 대안을 비교한다.",
+      "summary": "가상의 문서 생성 서비스에서 동기·비동기 처리 방식을 비교하고 재시도와 중복 처리의 고려 사항을 살펴본다.",
       "tags": [
         "Async workflow",
         "Idempotency"
@@ -296,8 +282,40 @@
         "007",
         "013"
       ],
-      "path": "engineering/ADR-015.md",
-      "state": null
+      "path": "engineering/ADR-015.md"
+    }
+  ],
+  "reading_paths": [
+    {
+      "label": "동시 수정과 정합성",
+      "notes": [
+        "004",
+        "010",
+        "011"
+      ]
+    },
+    {
+      "label": "외부 연계와 캐시",
+      "notes": [
+        "002",
+        "003",
+        "014",
+        "016"
+      ]
+    },
+    {
+      "label": "검증과 공통 규칙",
+      "notes": [
+        "012",
+        "013"
+      ]
+    },
+    {
+      "label": "업무 모델과 후속 작업",
+      "notes": [
+        "007",
+        "015"
+      ]
     }
   ]
 }

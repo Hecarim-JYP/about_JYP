@@ -46,7 +46,6 @@
 .note-tags { display:flex; flex-wrap:wrap; gap:5px; }
 .note-tags span { border:1px solid var(--line); background:var(--paper); border-radius:4px; padding:2px 6px; color:var(--muted); font-size:.75rem; line-height:1.5; }
 .note-arrow { color:var(--accent); font-size:1.05rem; }
-.note-state { color:var(--muted); font-size:.73rem; margin:10px 0 0; }
 #notes-empty { margin:0; padding:24px; border:1px solid var(--line); border-radius:8px; color:var(--muted); font-size:.9rem; }
 .reading-guide { border-top:1px solid var(--line); margin-top:36px; padding-top:25px; }
 .reading-guide>p { color:var(--muted); font-size:.88rem; margin:8px 0 17px; }
@@ -69,6 +68,9 @@
 .note-document ul { padding-left:22px; }
 .note-document pre { line-height:1.6; }
 .note-document table { font-size:.86rem; }
+/* The last Markdown paragraph lists related notes for GitHub readers. On the web the same links are
+   rendered as cards right after it, so hide only the paragraph directly followed by that section. */
+.note-document > p:has(+ .article-related) { display:none; }
 .related-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 .related-grid a { display:flex; flex-direction:column; gap:5px; border:1px solid var(--line); border-radius:8px; padding:13px 15px; text-decoration:none; color:var(--ink); }
 .related-grid a:hover { border-color:var(--accent); background:var(--soft); }

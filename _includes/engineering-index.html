@@ -21,18 +21,21 @@
       <p id="notes-results" class="notes-results" role="status" aria-live="polite"></p>
     </div>
     <div class="notes-grid" id="notes-grid">
-      {% for note in site.data.engineering.notes %}
+      {% comment %} The featured note is listed first; the rest keep the order of the data file. {% endcomment %}
+      {% assign featured_notes = site.data.engineering.notes | where_exp: "item", "item.featured" %}
+      {% assign regular_notes = site.data.engineering.notes | where_exp: "item", "item.featured != true" %}
+      {% assign ordered_notes = featured_notes | concat: regular_notes %}
+      {% for note in ordered_notes %}
         {% assign article = site.pages | where: "path", note.path | first %}
         {% assign category = site.data.engineering.categories | where: "id", note.category | first %}
         {% if article %}
-          <article class="note-card{% if forloop.first %} note-card-featured{% endif %}" data-category="{{ note.category }}" data-search="{{ note.id | escape }} {{ article.title | escape }} {{ category.label | escape }} {{ note.question | escape }} {{ note.summary | escape }} {{ note.tags | join: ' ' | escape }}">
+          <article class="note-card{% if note.featured %} note-card-featured{% endif %}" data-category="{{ note.category }}" data-search="{{ note.id | escape }} {{ article.title | escape }} {{ category.label | escape }} {{ note.question | escape }} {{ note.summary | escape }} {{ note.tags | join: ' ' | escape }}">
             <a class="note-card-link" href="{{ article.url | relative_url }}">
-              <div class="note-meta"><span>Note {{ note.id }}</span><span>{{ category.label }}</span>{% if forloop.first %}<span class="note-feature-label">추천 기록</span>{% endif %}</div>
+              <div class="note-meta"><span>Note {{ note.id }}</span><span>{{ category.label }}</span>{% if note.featured %}<span class="note-feature-label">추천 기록</span>{% endif %}</div>
               <h3>{{ note.title | escape }}</h3>
               <p class="note-question">{{ note.question | escape }}</p>
               <p class="note-summary">{{ note.summary | escape }}</p>
               <div class="note-card-bottom"><div class="note-tags">{% for tag in note.tags %}<span>{{ tag | escape }}</span>{% endfor %}</div><span class="note-arrow" aria-hidden="true">↗</span></div>
-              {% if note.state %}<p class="note-state">{{ note.state }}</p>{% endif %}
             </a>
           </article>
         {% endif %}
@@ -43,9 +46,7 @@
   <section id="reading-guide" class="reading-guide" aria-labelledby="reading-title">
     <h2 id="reading-title">Reading paths</h2>
     <p>하나의 문제를 다른 관점에서 살펴보고 싶을 때, 아래 순서로 읽어보세요.</p>
-    {% assign paths = "004,010,011|002,003,014,016|012,013|007,015" | split: "|" %}
-    {% assign labels = "동시 수정과 정합성|외부 연계와 캐시|검증과 공통 규칙|업무 모델과 후속 작업" | split: "|" %}
-    {% for track in paths %}<div class="reading-path"><h3>{{ labels[forloop.index0] }}</h3><div>{% assign ids = track | split: "," %}{% for id in ids %}{% assign item = site.data.engineering.notes | where: "id", id | first %}{% assign target = site.pages | where: "path", item.path | first %}{% if target %}<a href="{{ target.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> → </span>{% endunless %}{% endif %}{% endfor %}</div></div>{% endfor %}
+    {% for track in site.data.engineering.reading_paths %}<div class="reading-path"><h3>{{ track.label | escape }}</h3><div>{% for id in track.notes %}{% assign item = site.data.engineering.notes | where: "id", id | first %}{% assign target = site.pages | where: "path", item.path | first %}{% if target %}<a href="{{ target.url | relative_url }}">{{ item.title | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> → </span>{% endunless %}{% endif %}{% endfor %}</div></div>{% endfor %}
   </section>
   <div class="notes-end"><span>개념 모델과 가상의 예제는 특정 시스템의 구현이나 실측 결과를 의미하지 않습니다.</span><a href="https://github.com/Hecarim-JYP/about_JYP/tree/main/engineering">GitHub Markdown ↗</a></div>
 </main>

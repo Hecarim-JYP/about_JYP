@@ -73,3 +73,9 @@ title: "Changelog"
 ## 2026-12 · Portfolio content refinement
 - 프로젝트별 역할과 주요 기술 역량 중심으로 구성 정비
 - Engineering Notes의 주제별 기술 고찰, 개념 예제와 검증 관점 개선
+
+## 2026-12 · Engineering Notes maintenance
+- 본문 하단 링크와 관련 글 카드의 중복 표시 제거
+- 추천 글과 읽는 순서를 메타데이터로 이전, 미사용 필드 정리
+- Markdown과 메타데이터의 일치 여부를 검사하는 스크립트 추가
+- 카드 질문 문장과 요약·태그 표현 정비
